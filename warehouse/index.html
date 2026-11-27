@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="lo">
+<head>
+<meta charset="utf-8">
+<title>BTS ສາງ</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#16a34a">
+<meta name="description" content="ລະບົບສາງ ແລະ ຈັດຊື້ ບໍລິສັດ BTS">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="BTS ສາງ">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<style>
+  html,body{margin:0;height:100%;background:#0d5c33;overflow:hidden;font-family:'Noto Sans Lao',system-ui,sans-serif}
+  #app{position:fixed;inset:0;width:100%;height:100dvh;border:0;display:block;background:#f3f5f8;
+    padding:env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area-inset-left);box-sizing:border-box}
+  #splash{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;
+    background:linear-gradient(135deg,#1fa35a,#0d5c33);color:#fff;z-index:5;transition:opacity .45s}
+  #splash.hide{opacity:0;pointer-events:none}
+  #splash img{width:112px;height:112px;border-radius:26px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+  #splash b{font-size:22px;letter-spacing:.3px}
+  .spin{width:34px;height:34px;border:4px solid rgba(255,255,255,.3);border-top-color:#f6d77a;border-radius:50%;animation:s 0.9s linear infinite}
+  @keyframes s{to{transform:rotate(360deg)}}
+  #msg{font-size:14px;opacity:.85;text-align:center;padding:0 24px;min-height:20px}
+  .btn{background:#f6d77a;color:#0d5c33;border:0;border-radius:12px;padding:11px 20px;font:inherit;font-weight:700;font-size:15px;cursor:pointer}
+  #inst{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:6;display:none;align-items:center;gap:10px;
+    background:#fff;color:#1d2733;border-radius:14px;padding:10px 12px;box-shadow:0 8px 28px rgba(0,0,0,.25);font-size:14px}
+  #inst img{width:40px;height:40px;border-radius:10px}
+  #inst .x{margin-left:auto;background:none;border:0;font-size:20px;color:#6b7785;cursor:pointer}
+</style>
+</head>
+<body>
+<div id="splash">
+  <img src="icon-512.png" alt="">
+  <b>BTS ສາງ</b>
+  <div class="spin" id="spin"></div>
+  <div id="msg">ກຳລັງເປີດລະບົບ...</div>
+  <button class="btn" id="retry" style="display:none" onclick="load(true)">↻ ລອງໃໝ່</button>
+</div>
+<iframe id="app" title="BTS Warehouse" allow="camera *; microphone *; geolocation *; clipboard-read *; clipboard-write *; fullscreen *" allowfullscreen></iframe>
+<div id="inst"><img src="icon-192.png" alt=""><span id="insttxt"></span><button class="btn" id="instbtn" style="padding:8px 14px">ຕິດຕັ້ງ</button><button class="x" onclick="hideInst()">✕</button></div>
+<script>
+/* ລິ້ງ Web App ຂອງລະບົບສາງ (Google Apps Script) — ຖ້າ Deploy ໃໝ່ເປັນລິ້ງອື່ນ ໃຫ້ປ່ຽນແຖວນີ້ແຖວດຽວ */
+var GAS_URL = 'https://script.google.com/macros/s/AKfycbwfLiY18hoInewDtvyEaKLppoarg_EMZFroAWuccAyraGQ2URtbX5xzps1hYJbDxKoezQ/exec';
+
+var app = document.getElementById('app'), splash = document.getElementById('splash'), msg = document.getElementById('msg'),
+    retry = document.getElementById('retry'), spin = document.getElementById('spin'), timer = null;
+function done() { clearTimeout(timer); splash.classList.add('hide'); }
+function fail(t) { msg.textContent = t; retry.style.display = ''; spin.style.display = 'none'; splash.classList.remove('hide'); }
+function load(again) {
+  retry.style.display = 'none'; spin.style.display = ''; msg.textContent = 'ກຳລັງເປີດລະບົບ...';
+  if (!navigator.onLine) return fail('ບໍ່ມີອິນເຕີເນັດ — ກວດສັນຍານ ແລ້ວກົດລອງໃໝ່');
+  app.src = GAS_URL + (again ? (GAS_URL.indexOf('?') < 0 ? '?' : '&') + 't=' + Date.now() : '');
+  clearTimeout(timer);
+  timer = setTimeout(function () { msg.textContent = 'ສັນຍານຊ້າ ກຳລັງໂຫຼດ...'; retry.style.display = ''; }, 15000);
+}
+app.addEventListener('load', function () { if (app.src) setTimeout(done, 350); });
+window.addEventListener('offline', function () { fail('ອິນເຕີເນັດຂາດ — ກວດສັນຍານ ແລ້ວກົດລອງໃໝ່'); });
+window.addEventListener('online', function () { if (!splash.classList.contains('hide')) load(true); });
+load(false);
+
+/* service worker: ເປີດໄວ + ໜ້າແຈ້ງເຕືອນຕອນບໍ່ມີເນັດ */
+if ('serviceWorker' in navigator) window.addEventListener('load', function () { navigator.serviceWorker.register('sw.js').catch(function () {}); });
+
+/* ແນະນຳຕິດຕັ້ງແອບ: Android ກົດປຸ່ມ / iPhone ບອກວິທີ */
+var inst = document.getElementById('inst'), instTxt = document.getElementById('insttxt'), instBtn = document.getElementById('instbtn'), deferred = null;
+var standalone = window.matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+function hideInst() { inst.style.display = 'none'; try { localStorage.setItem('bts_inst_hide', Date.now()); } catch (e) {} }
+function hiddenRecently() { try { return Date.now() - Number(localStorage.getItem('bts_inst_hide') || 0) < 7 * 864e5; } catch (e) { return false; } }
+window.addEventListener('beforeinstallprompt', function (e) {
+  e.preventDefault(); deferred = e; if (standalone || hiddenRecently()) return;
+  instTxt.textContent = 'ຕິດຕັ້ງ BTS ສາງ ໄວ້ໜ້າຈໍ — ເປີດໄວ ຄືແອບ'; instBtn.style.display = ''; inst.style.display = 'flex';
+});
+instBtn.onclick = function () { if (!deferred) return; deferred.prompt(); deferred.userChoice.then(function () { deferred = null; inst.style.display = 'none'; }); };
+window.addEventListener('appinstalled', function () { inst.style.display = 'none'; });
+var ios = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+if (ios && !standalone && !hiddenRecently()) setTimeout(function () {
+  instTxt.innerHTML = 'ຕິດຕັ້ງເປັນແອບ: ກົດ <b>ແບ່ງປັນ ⬆️</b> ລຸ່ມຈໍ Safari → <b>ເພີ່ມໃສ່ໜ້າຈໍຫຼັກ</b> (Add to Home Screen)';
+  instBtn.style.display = 'none'; inst.style.display = 'flex';
+}, 2500);
+</script>
+</body>
+</html>
