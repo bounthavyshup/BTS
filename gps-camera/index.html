@@ -5,6 +5,11 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#000000">
 <meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="BTS Camera">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <title>BTS Camera</title>
 <link rel="icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAABgCAMAAADVRocKAAAASFBMVEUAAADlymfXtlvu5W7hy2j+/gCwsGLUuWDUumfn0WjvsF//AAD6/PkA////f3/h4Jm/vz9/f39/fwoA/wC/fz9//wC0amq0tLQRbPgcAAAAGHRSTlMA8foXVQEDpl+fEQEBAQIIBAICAQQCAwWHiMpYAAAEvklEQVR42rWa25qcIAyAowEUhnrY3bbv/6YFFU0QFdHmYr/ZOeQngYQEBLiQTzfML9AYsQgaXN4bP/BMrJr0CNHUFROtBU4UZcu1SzQAvWlj5RtlgiDKMv1+8NjWXvsRYWL4rxWqN37sdV0f658Y6I29qX7sANqg/gLgzQDobs0FzqOvg1RX4q0w+ZP7BUjVZwAWR+Xp995h6rMAVSWmn17L4L0Tif/9NcYZkeEmAyYx/KZ1Sx6DJvdSCJ0kqCv3/3HuidTXjZgX4QaY/00wBHxdJQ+uP2hHpYzcANKgwiRDXKWehn29blq3vDtjp6VLLPDapep8hEUIgacBgS0XxzQyxEYE8Awzp0IqeDPfkeDbA/wXbmY6o6gYFt0pgM9aSEUVJ+9DQP7YhzDwwcv8179QRwCJR5KwQ75rgdy/0R5LGmDBiEOJCRgHMM1wDXxSAAPiLPOxxDdKUx/KMQBPMh9Kywxo3gYIMk+/h4SDngL8l8I8SNXX7wP0Vs58nRpQCnBOCokA+/T6eQjQiKECIgbQ5b/sbBkAGgG6iuPxiyyhli7eJhtAA3szS8/RpmCLgQaGLZXafAtoGgJqwjgBqAEkS/26Y4FMpKw5FiRsU9zYkdj6qy4BgP3Wm4+mMssQA8xzgCIpCl1GpB5ClgMLATLykSQeAuqhUoD7TGyh4H5p0lNcDlDEBGSVFvfQJUAdAJyPNAU0m4d4cVwKABIKggIiDz0BCL2IA/T16wC39re4BiRTML4FYOXQCujBvgaQi9BF1MTFzEsWbABpRkkF3gbsPnob0G+C6P78bfIB1sq0wFlBFPbkdorAcwuO5QgQNv3K6R/hAqAPRZxXLL4LbN2mfQU4q13OAX78S/VBAOI9QG1g2DeB7wHcAlq70jIAgqkvCKFK/j8ARzCAjwCYXqJrbVo1S5gWATTb0eLWLCxUI20KIOMeP1GfcsAuBtdUIVOAE2FbJtn0FdI2/7g2DQA5DKkm2SA7fEGyZ/Z5+8G5BSYqW+z9wuscQAsv59sfku56+DwH0LJI+KVGJiG3+D0F8OJ3LCrfV4AvT7quY2dGdltD+jdEDYihQyuzYNeARC1Ulw9wzt7qK7kd68YtlPuM9lCYDWBvqIQBSxPI2lg6C7cAYXXYz76N7Wgj3sLwBECPeLSS62k12XVwnYYCgPzG5HmL3KLZOQnLAYrMsEbaGLYJJ90H9PQMjB3sjbQ8auFPGeAv1a9ZrHTsSG26uroL8EeZyI7URp5AWlar/Ny2APnpzi7Y+akd3ncR1693ycRKtvujs+EWALl+lHKfZVkB4zpC2+QDOn6GmjwaNrzIa08akIQFojqbgEBgpXyDNyzQ6dPAaK9TjFAdnzruAFXG+KcbwHDIdXGseQrQbsEc7tc21fDcA4jOntwU2FRLlQKoI4CA79ObCLd82ycAAZeXRmp/1ZgPuL5qnH4XXZZmA3Tm5VF83ZsLyL3u9cmb3YfnAdzweYK+unJv11DLAfj78Ft3a6PTIMIjCZeA6aGBEeDuYw/9/FzCFUALVfZkhZmfrLgACFwewih59MRfGBvTtGmAdU2gv1PsfIElrS16AIVcSiZLUQgnGQ8ElzLp426z1ztpGW56Nw6mUf8Aub8/N77khysAAAAASUVORK5CYII=">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Lao:wght@400;600;700&display=swap" rel="stylesheet">
@@ -73,6 +78,7 @@ input[type=text],select{width:100%;font:16px 'Noto Sans Lao',sans-serif;padding:
     <label>ລະດັບຊູມແຜນທີ່</label>
     <select id="sZoom"><option>15</option><option>16</option><option selected>17</option><option>18</option></select>
     <div class="row"><button class="btn" id="saveSet">ບັນທຶກ</button></div>
+    <div class="row"><button class="btn" id="installBtn" style="display:none;background:#c9a54a;color:#111">ຕິດຕັ້ງແອບ BTS Camera</button></div>
   </div>
 </div>
 
@@ -94,7 +100,6 @@ const LAOS={s:13.9,n:22.6,w:100.0,e:107.7};
 const S={brand:'BTS Camera',place:'',near:'',note:'',map:'sat',zoom:17};
 try{Object.assign(S,JSON.parse(localStorage.getItem('btscam')||'{}'))}catch(e){}
 const G={lat:null,lng:null,acc:null,place:'',near:'',geoAt:null,mapAt:null};
-{const l=document.createElement('link');l.rel='apple-touch-icon';l.href=document.querySelector('link[rel=icon]').href;document.head.appendChild(l)}
 const LOGO=new Image();LOGO.onload=()=>drawOverlay();LOGO.src=document.querySelector('link[rel=icon]').href;
 let mapCanvas=null,facing='environment',stream=null,lastBlob=null,lastUrl=null;
 
@@ -272,6 +277,12 @@ $('saveSet').onclick=()=>{
 };
 
 document.fonts&&document.fonts.load("700 20px 'Noto Sans Lao'").then(drawOverlay);
+/* ---------- PWA: ຕິດຕັ້ງເປັນແອບ ---------- */
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+let installEvt=null;
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();installEvt=e;$('installBtn').style.display=''});
+$('installBtn').onclick=async()=>{if(!installEvt)return;installEvt.prompt();await installEvt.userChoice;installEvt=null;$('installBtn').style.display='none'};
+
 startCam();drawOverlay();
 }
 </script>
