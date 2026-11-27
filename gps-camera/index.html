@@ -10,85 +10,169 @@
 <meta name="apple-mobile-web-app-title" content="BTS Camera">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="icon-192.png">
 <title>BTS Camera</title>
-<link rel="icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAABgCAMAAADVRocKAAAASFBMVEUAAADlymfXtlvu5W7hy2j+/gCwsGLUuWDUumfn0WjvsF//AAD6/PkA////f3/h4Jm/vz9/f39/fwoA/wC/fz9//wC0amq0tLQRbPgcAAAAGHRSTlMA8foXVQEDpl+fEQEBAQIIBAICAQQCAwWHiMpYAAAEvklEQVR42rWa25qcIAyAowEUhnrY3bbv/6YFFU0QFdHmYr/ZOeQngYQEBLiQTzfML9AYsQgaXN4bP/BMrJr0CNHUFROtBU4UZcu1SzQAvWlj5RtlgiDKMv1+8NjWXvsRYWL4rxWqN37sdV0f658Y6I29qX7sANqg/gLgzQDobs0FzqOvg1RX4q0w+ZP7BUjVZwAWR+Xp995h6rMAVSWmn17L4L0Tif/9NcYZkeEmAyYx/KZ1Sx6DJvdSCJ0kqCv3/3HuidTXjZgX4QaY/00wBHxdJQ+uP2hHpYzcANKgwiRDXKWehn29blq3vDtjp6VLLPDapep8hEUIgacBgS0XxzQyxEYE8Awzp0IqeDPfkeDbA/wXbmY6o6gYFt0pgM9aSEUVJ+9DQP7YhzDwwcv8179QRwCJR5KwQ75rgdy/0R5LGmDBiEOJCRgHMM1wDXxSAAPiLPOxxDdKUx/KMQBPMh9Kywxo3gYIMk+/h4SDngL8l8I8SNXX7wP0Vs58nRpQCnBOCokA+/T6eQjQiKECIgbQ5b/sbBkAGgG6iuPxiyyhli7eJhtAA3szS8/RpmCLgQaGLZXafAtoGgJqwjgBqAEkS/26Y4FMpKw5FiRsU9zYkdj6qy4BgP3Wm4+mMssQA8xzgCIpCl1GpB5ClgMLATLykSQeAuqhUoD7TGyh4H5p0lNcDlDEBGSVFvfQJUAdAJyPNAU0m4d4cVwKABIKggIiDz0BCL2IA/T16wC39re4BiRTML4FYOXQCujBvgaQi9BF1MTFzEsWbABpRkkF3gbsPnob0G+C6P78bfIB1sq0wFlBFPbkdorAcwuO5QgQNv3K6R/hAqAPRZxXLL4LbN2mfQU4q13OAX78S/VBAOI9QG1g2DeB7wHcAlq70jIAgqkvCKFK/j8ARzCAjwCYXqJrbVo1S5gWATTb0eLWLCxUI20KIOMeP1GfcsAuBtdUIVOAE2FbJtn0FdI2/7g2DQA5DKkm2SA7fEGyZ/Z5+8G5BSYqW+z9wuscQAsv59sfku56+DwH0LJI+KVGJiG3+D0F8OJ3LCrfV4AvT7quY2dGdltD+jdEDYihQyuzYNeARC1Ulw9wzt7qK7kd68YtlPuM9lCYDWBvqIQBSxPI2lg6C7cAYXXYz76N7Wgj3sLwBECPeLSS62k12XVwnYYCgPzG5HmL3KLZOQnLAYrMsEbaGLYJJ90H9PQMjB3sjbQ8auFPGeAv1a9ZrHTsSG26uroL8EeZyI7URp5AWlar/Ny2APnpzi7Y+akd3ncR1693ycRKtvujs+EWALl+lHKfZVkB4zpC2+QDOn6GmjwaNrzIa08akIQFojqbgEBgpXyDNyzQ6dPAaK9TjFAdnzruAFXG+KcbwHDIdXGseQrQbsEc7tc21fDcA4jOntwU2FRLlQKoI4CA79ObCLd82ycAAZeXRmp/1ZgPuL5qnH4XXZZmA3Tm5VF83ZsLyL3u9cmb3YfnAdzweYK+unJv11DLAfj78Ft3a6PTIMIjCZeA6aGBEeDuYw/9/FzCFUALVfZkhZmfrLgACFwewih59MRfGBvTtGmAdU2gv1PsfIElrS16AIVcSiZLUQgnGQ8ElzLp426z1ztpGW56Nw6mUf8Aub8/N77khysAAAAASUVORK5CYII=">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Lao:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 html,body{height:100%;background:#000;color:#fff;font-family:'Noto Sans Lao',system-ui,sans-serif;overflow:hidden}
 #stage{position:fixed;inset:0}
-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#111}
+video#video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#111}
 #overlay{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-#top{position:absolute;top:0;left:0;right:0;padding:calc(env(safe-area-inset-top) + 10px) 14px 10px;display:flex;justify-content:space-between;align-items:center;background:linear-gradient(#000a,#0000)}
-#status{font-size:13px;background:#0008;padding:6px 12px;border-radius:20px}
-#status.ok{color:#7CFC9A}#status.wait{color:#ffd166}#status.err{color:#ff6b6b}
-.ibtn{width:44px;height:44px;border-radius:50%;border:0;background:#0008;color:#fff;font-size:20px}
-#bar{position:absolute;left:0;right:0;bottom:0;padding:14px 24px calc(env(safe-area-inset-bottom) + 18px);display:flex;justify-content:space-between;align-items:center;background:#000}
-#shutter{width:74px;height:74px;border-radius:50%;border:5px solid #e3c46a;background:#fff;box-shadow:inset 0 0 0 4px #000}
+#top{position:absolute;top:0;left:0;right:0;padding:calc(env(safe-area-inset-top) + 10px) 12px 10px;display:flex;gap:8px;align-items:center;background:linear-gradient(#000a,#0000)}
+#status{flex:1;text-align:center;font-size:13px;background:#0008;padding:6px 12px;border-radius:20px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#status.ok{color:#7CFC9A}#status.wait{color:#ffd166}#status.err{color:#ff6b6b}#status.proj{color:#f0d27a}
+.ibtn{flex:none;width:44px;height:44px;border-radius:50%;border:0;background:#0008;color:#fff;font-size:20px}
+#bar{position:absolute;left:0;right:0;bottom:0;padding:8px 24px calc(env(safe-area-inset-bottom) + 18px);background:#000}
+#modes{display:flex;justify-content:center;gap:6px;margin-bottom:10px}
+#modes button{border:0;background:none;color:#aaa;font:600 15px 'Noto Sans Lao',sans-serif;padding:6px 14px;border-radius:16px}
+#modes button.on{color:#111;background:#e3c46a}
+#controls{display:flex;justify-content:space-between;align-items:center}
+#shutter{width:74px;height:74px;border-radius:50%;border:5px solid #e3c46a;background:#fff;box-shadow:inset 0 0 0 4px #000;transition:all .2s}
+#shutter.video{background:#e8213b}
+#shutter.rec{background:#e8213b;border-radius:18px;transform:scale(.82)}
 #shutter:active{transform:scale(.92)}
 #thumb{width:52px;height:52px;border-radius:10px;border:2px solid #fff;background:#222 center/cover}
-#sheet,#viewer{position:fixed;inset:0;background:#000e;display:none;z-index:10;padding:calc(env(safe-area-inset-top) + 16px) 16px 16px;overflow:auto}
-#sheet.show,#viewer.show{display:block}
-.card{background:#1c1c1e;border-radius:16px;padding:16px;margin:0 auto 14px;max-width:520px}
-.card h3{font-size:17px;margin-bottom:10px}
+#recInfo{position:absolute;top:calc(env(safe-area-inset-top) + 64px);left:50%;transform:translateX(-50%);background:#e8213bdd;padding:4px 14px;border-radius:14px;font:700 15px sans-serif;display:none}
+#recInfo.show{display:block}
+.sheet{position:fixed;inset:0;background:#000e;display:none;z-index:10;padding:calc(env(safe-area-inset-top) + 16px) 16px calc(env(safe-area-inset-bottom) + 16px);overflow:auto}
+.sheet.show{display:block}
+.card{background:#1c1c1e;border-radius:16px;padding:16px;margin:0 auto 14px;max-width:560px}
+.card h3{font-size:18px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center}
 label{display:block;font-size:14px;color:#bbb;margin:10px 0 4px}
-input[type=text],select{width:100%;font:16px 'Noto Sans Lao',sans-serif;padding:10px 12px;border-radius:10px;border:1px solid #333;background:#000;color:#fff}
+input[type=text],input[type=number],select{width:100%;font:16px 'Noto Sans Lao',sans-serif;padding:10px 12px;border-radius:10px;border:1px solid #333;background:#000;color:#fff}
 .row{display:flex;gap:10px;align-items:center;justify-content:space-between;margin-top:10px}
-.btn{flex:1;min-height:46px;border:0;border-radius:12px;font:600 16px 'Noto Sans Lao',sans-serif;background:#0a84ff;color:#fff}
-.btn.gray{background:#3a3a3c}
-#viewer img{display:block;max-width:100%;max-height:72vh;margin:0 auto 14px;border-radius:12px}
+.row>*{flex:1}
+.btn{min-height:46px;border:0;border-radius:12px;font:600 16px 'Noto Sans Lao',sans-serif;background:#0a84ff;color:#fff;padding:0 12px}
+.btn.gray{background:#3a3a3c}.btn.gold{background:#d9b85c;color:#111}.btn.red{background:#c62828}
+.x{flex:none;width:40px;height:40px;border:0;border-radius:50%;background:#3a3a3c;color:#fff;font-size:18px}
+#viewer img,#viewer video{display:block;max-width:100%;max-height:70vh;margin:0 auto 14px;border-radius:12px;background:#111}
 #flash{position:fixed;inset:0;background:#fff;opacity:0;pointer-events:none;transition:opacity .25s}
 #err{position:absolute;inset:0;display:none;align-items:center;justify-content:center;text-align:center;padding:30px;font-size:16px;line-height:1.7}
 #err.show{display:flex}
-#file{display:none}
+.hide{display:none!important}
+.plist{list-style:none}
+.plist li{display:flex;gap:10px;align-items:center;padding:12px 4px;border-bottom:1px solid #2c2c2e}
+.plist li:last-child{border:0}
+.pinfo{flex:1;min-width:0}
+.pname{font-weight:700;font-size:16px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pmeta{font-size:13px;color:#aaa}
+.tag{font-size:12px;padding:2px 8px;border-radius:10px;background:#2c2c2e;color:#ccc;white-space:nowrap}
+.tag.in{background:#2bb67333;color:#7CFC9A}.tag.co{background:#d9b85c33;color:#f0d27a}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.chips button{border:1px solid #444;background:#000;color:#ddd;border-radius:14px;padding:6px 12px;font:14px sans-serif}
+.chips button.on{border-color:#e3c46a;color:#e3c46a}
+#pMap{display:block;width:100%;height:240px;border-radius:12px;background:#2b3a2e;margin-top:10px;touch-action:manipulation}
+.hint{font-size:13px;color:#999;margin-top:6px;line-height:1.5}
+.empty{color:#999;text-align:center;padding:20px 0}
+#dlg{z-index:20;display:none;align-items:center;justify-content:center}
+#dlg.show{display:flex}
+#toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 170px);transform:translateX(-50%);background:#222e;padding:10px 16px;border-radius:12px;font-size:14px;z-index:30;opacity:0;transition:opacity .3s;pointer-events:none;max-width:90vw;text-align:center}
+#toast.show{opacity:1}
 </style>
 </head>
 <body>
 <div id="stage">
   <video id="video" playsinline autoplay muted></video>
   <canvas id="overlay"></canvas>
-  <div id="err"><div>ເປີດກ້ອງບໍ່ໄດ້ 😕<br>ກະລຸນາອະນຸຍາດກ້ອງ ແລະ ເປີດຜ່ານ https<br><br><button class="btn" onclick="document.getElementById('file').click()">ເລືອກຮູບ / ຖ່າຍດ້ວຍກ້ອງໂທລະສັບ</button></div></div>
+  <div id="err"><div>ເປີດກ້ອງບໍ່ໄດ້<br>ກະລຸນາອະນຸຍາດກ້ອງ ແລະ ເປີດຜ່ານ https<br><br><button class="btn" id="errPick">ເລືອກຮູບ / ຖ່າຍດ້ວຍກ້ອງໂທລະສັບ</button></div></div>
   <div id="top">
     <button class="ibtn" id="flip" title="ປີ້ນກ້ອງ">⟲</button>
     <span id="status" class="wait">ກຳລັງຊອກຫາ GPS…</span>
+    <button class="ibtn" id="openProj" title="ໂຄງການ">⌖</button>
     <button class="ibtn" id="openSet" title="ຕັ້ງຄ່າ">⚙</button>
   </div>
+  <div id="recInfo">● 00:00</div>
   <div id="bar">
-    <div id="thumb"></div>
-    <button id="shutter" aria-label="ຖ່າຍຮູບ"></button>
-    <button class="ibtn" id="pick" title="ເລືອກຮູບຈາກເຄື່ອງ">🖼</button>
+    <div id="modes"><button id="mPhoto" class="on">ຮູບ</button><button id="mVideo">ວີດີໂອ</button></div>
+    <div id="controls">
+      <div id="thumb"></div>
+      <button id="shutter" aria-label="ຖ່າຍ"></button>
+      <button class="ibtn" id="pick" title="ເລືອກຮູບຈາກເຄື່ອງ">▣</button>
+    </div>
   </div>
 </div>
-<input type="file" id="file" accept="image/*" capture="environment">
+<input type="file" id="file" accept="image/*" capture="environment" class="hide">
+<input type="file" id="impFile" accept=".json,application/json" class="hide">
 <div id="flash"></div>
+<div id="toast"></div>
 
-<div id="sheet">
+<!-- ຕັ້ງຄ່າ -->
+<div id="sheet" class="sheet">
   <div class="card">
-    <h3>ຕັ້ງຄ່າ</h3>
+    <h3>ຕັ້ງຄ່າ <button class="x" data-close="sheet">✕</button></h3>
     <label>ຊື່ແອບ (ສະແດງເທິງຮູບ)</label>
-    <input type="text" id="sBrand" value="BTS Camera">
+    <input type="text" id="sBrand">
     <label>ຊື່ສະຖານທີ່ (ວ່າງໄວ້ = ອັດຕະໂນມັດ)</label>
     <input type="text" id="sPlace" placeholder="ເຊັ່ນ: ຈັນທະບູລີ, ນະຄອນຫຼວງວຽງຈັນ">
     <label>ຂໍ້ຄວາມ "ໃກ້…" (ວ່າງໄວ້ = ອັດຕະໂນມັດ)</label>
     <input type="text" id="sNear" placeholder="ເຊັ່ນ: ສະໜາມກິລາເຈົ້າອະນຸວົງ">
-    <label>ໝາຍເຫດ / ຊື່ໂຄງການ (ເພີ່ມແຖວລຸ່ມ)</label>
-    <input type="text" id="sNote" placeholder="ເຊັ່ນ: ໂຄງການ BTS - ກວດໜ້າວຽກ">
+    <label>ໝາຍເຫດ (ເພີ່ມແຖວລຸ່ມ)</label>
+    <input type="text" id="sNote" placeholder="ເຊັ່ນ: ກວດໜ້າວຽກ">
+    <label>ເມື່ອຢູ່ໃນລັດສະໝີໂຄງການ ໃຫ້ສະແດງພິກັດ</label>
+    <select id="sCoord"><option value="proj">ພິກັດຂອງໂຄງການ</option><option value="gps">ພິກັດ GPS ຕົວຈິງ</option></select>
     <label>ແຜນທີ່</label>
     <select id="sMap"><option value="sat">ພາບດາວທຽມ (Esri)</option><option value="osm">ແຜນທີ່ຖະໜົນ (OSM)</option><option value="off">ບໍ່ສະແດງ</option></select>
     <label>ລະດັບຊູມແຜນທີ່</label>
-    <select id="sZoom"><option>15</option><option>16</option><option selected>17</option><option>18</option></select>
+    <select id="sZoom"><option>15</option><option>16</option><option>17</option><option>18</option></select>
+    <label>ຄຸນນະພາບວີດີໂອ</label>
+    <select id="sVq"><option value="720">720p (ໄຟລ໌ນ້ອຍ)</option><option value="1080">1080p</option></select>
     <div class="row"><button class="btn" id="saveSet">ບັນທຶກ</button></div>
-    <div class="row"><button class="btn" id="installBtn" style="display:none;background:#c9a54a;color:#111">ຕິດຕັ້ງແອບ BTS Camera</button></div>
+    <div class="row"><button class="btn gold hide" id="installBtn">ຕິດຕັ້ງແອບ BTS Camera</button></div>
   </div>
 </div>
 
-<div id="viewer">
+<!-- ລາຍການໂຄງການ -->
+<div id="projSheet" class="sheet">
+  <div class="card">
+    <h3>ໂຄງການ <button class="x" data-close="projSheet">✕</button></h3>
+    <div class="hint">ເມື່ອທ່ານຢູ່ໃນລັດສະໝີຂອງໂຄງການ, ຊື່ ແລະ ພິກັດໂຄງການຈະສະແດງເທິງຮູບ/ວີດີໂອອັດຕະໂນມັດ. ຂໍ້ມູນເກັບໄວ້ໃນເຄື່ອງ ໃຊ້ໄດ້ເຖິງບໍ່ມີເນັດ.</div>
+    <div class="row"><button class="btn gold" id="addProj">+ ເພີ່ມໂຄງການ</button></div>
+    <ul class="plist" id="plist"></ul>
+    <div class="row"><button class="btn gray" id="expProj">ສົ່ງອອກ</button><button class="btn gray" id="impProj">ນຳເຂົ້າ</button></div>
+  </div>
+</div>
+
+<!-- ແກ້ໄຂໂຄງການ -->
+<div id="projEdit" class="sheet">
+  <div class="card">
+    <h3><span id="peTitle">ເພີ່ມໂຄງການ</span> <button class="x" data-close="projEdit">✕</button></h3>
+    <label>ຊື່ໂຄງການ *</label>
+    <input type="text" id="pName" placeholder="ເຊັ່ນ: ໂຄງການກໍ່ສ້າງອາຄານ A">
+    <div class="row">
+      <div><label>Latitude *</label><input type="number" id="pLat" step="any" inputmode="decimal"></div>
+      <div><label>Longitude *</label><input type="number" id="pLng" step="any" inputmode="decimal"></div>
+    </div>
+    <div class="row"><button class="btn gray" id="useHere">ໃຊ້ຈຸດທີ່ຢູ່ປັດຈຸບັນ</button></div>
+    <label>ລັດສະໝີ (ແມັດ) *</label>
+    <input type="number" id="pR" min="10" step="10" inputmode="numeric">
+    <div class="chips" id="rChips"></div>
+    <canvas id="pMap"></canvas>
+    <div class="hint">ແຕະເທິງແຜນທີ່ເພື່ອຍ້າຍຈຸດກາງ. ວົງສີທອງ = ລັດສະໝີໂຄງການ, ຈຸດສີຟ້າ = ທ່ານຢູ່ບ່ອນນີ້.</div>
+    <label>ທີ່ຢູ່ / ລາຍລະອຽດ (ສະແດງແທນຊື່ສະຖານທີ່ເມື່ອບໍ່ມີເນັດ)</label>
+    <input type="text" id="pAddr" placeholder="ເຊັ່ນ: ບ້ານໂພນທັນ, ໄຊເສດຖາ, ນະຄອນຫຼວງວຽງຈັນ">
+    <div class="row"><button class="btn gold" id="pSave">ບັນທຶກ</button></div>
+    <div class="row"><button class="btn red" id="pDel">ລຶບໂຄງການ</button></div>
+  </div>
+</div>
+
+<!-- ເບິ່ງຜົນ -->
+<div id="viewer" class="sheet">
   <img id="vImg" alt="ຮູບທີ່ຖ່າຍ">
+  <video id="vVid" controls playsinline class="hide"></video>
   <div class="card"><div class="row">
     <button class="btn" id="vSave">ດາວໂຫຼດ</button>
     <button class="btn" id="vShare">ແບ່ງປັນ</button>
-    <button class="btn gray" id="vClose">ປິດ</button>
+    <button class="btn gray" data-close="viewer">ປິດ</button>
   </div></div>
+</div>
+
+<!-- ຢືນຢັນ -->
+<div id="dlg" class="sheet">
+  <div class="card" style="width:100%">
+    <div id="dlgMsg" style="font-size:16px;line-height:1.6"></div>
+    <div class="row"><button class="btn gray" id="dlgNo">ຍົກເລີກ</button><button class="btn red" id="dlgYes">ຕົກລົງ</button></div>
+  </div>
 </div>
 
 <script>
@@ -97,11 +181,21 @@ const $=id=>document.getElementById(id);
 const video=$('video'),ov=$('overlay'),statusEl=$('status');
 const DAYS=['ວັນອາທິດ','ວັນຈັນ','ວັນອັງຄານ','ວັນພຸດ','ວັນພະຫັດ','ວັນສຸກ','ວັນເສົາ'];
 const LAOS={s:13.9,n:22.6,w:100.0,e:107.7};
-const S={brand:'BTS Camera',place:'',near:'',note:'',map:'sat',zoom:17};
-try{Object.assign(S,JSON.parse(localStorage.getItem('btscam')||'{}'))}catch(e){}
-const G={lat:null,lng:null,acc:null,place:'',near:'',geoAt:null,mapAt:null};
-const LOGO=new Image();LOGO.onload=()=>drawOverlay();LOGO.src=document.querySelector('link[rel=icon]').href;
-let mapCanvas=null,facing='environment',stream=null,lastBlob=null,lastUrl=null;
+const LOGO_URI='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAABgCAMAAADVRocKAAAASFBMVEUAAADlymfXtlvu5W7hy2j+/gCwsGLUuWDUumfn0WjvsF//AAD6/PkA////f3/h4Jm/vz9/f39/fwoA/wC/fz9//wC0amq0tLQRbPgcAAAAGHRSTlMA8foXVQEDpl+fEQEBAQIIBAICAQQCAwWHiMpYAAAEvklEQVR42rWa25qcIAyAowEUhnrY3bbv/6YFFU0QFdHmYr/ZOeQngYQEBLiQTzfML9AYsQgaXN4bP/BMrJr0CNHUFROtBU4UZcu1SzQAvWlj5RtlgiDKMv1+8NjWXvsRYWL4rxWqN37sdV0f658Y6I29qX7sANqg/gLgzQDobs0FzqOvg1RX4q0w+ZP7BUjVZwAWR+Xp995h6rMAVSWmn17L4L0Tif/9NcYZkeEmAyYx/KZ1Sx6DJvdSCJ0kqCv3/3HuidTXjZgX4QaY/00wBHxdJQ+uP2hHpYzcANKgwiRDXKWehn29blq3vDtjp6VLLPDapep8hEUIgacBgS0XxzQyxEYE8Awzp0IqeDPfkeDbA/wXbmY6o6gYFt0pgM9aSEUVJ+9DQP7YhzDwwcv8179QRwCJR5KwQ75rgdy/0R5LGmDBiEOJCRgHMM1wDXxSAAPiLPOxxDdKUx/KMQBPMh9Kywxo3gYIMk+/h4SDngL8l8I8SNXX7wP0Vs58nRpQCnBOCokA+/T6eQjQiKECIgbQ5b/sbBkAGgG6iuPxiyyhli7eJhtAA3szS8/RpmCLgQaGLZXafAtoGgJqwjgBqAEkS/26Y4FMpKw5FiRsU9zYkdj6qy4BgP3Wm4+mMssQA8xzgCIpCl1GpB5ClgMLATLykSQeAuqhUoD7TGyh4H5p0lNcDlDEBGSVFvfQJUAdAJyPNAU0m4d4cVwKABIKggIiDz0BCL2IA/T16wC39re4BiRTML4FYOXQCujBvgaQi9BF1MTFzEsWbABpRkkF3gbsPnob0G+C6P78bfIB1sq0wFlBFPbkdorAcwuO5QgQNv3K6R/hAqAPRZxXLL4LbN2mfQU4q13OAX78S/VBAOI9QG1g2DeB7wHcAlq70jIAgqkvCKFK/j8ARzCAjwCYXqJrbVo1S5gWATTb0eLWLCxUI20KIOMeP1GfcsAuBtdUIVOAE2FbJtn0FdI2/7g2DQA5DKkm2SA7fEGyZ/Z5+8G5BSYqW+z9wuscQAsv59sfku56+DwH0LJI+KVGJiG3+D0F8OJ3LCrfV4AvT7quY2dGdltD+jdEDYihQyuzYNeARC1Ulw9wzt7qK7kd68YtlPuM9lCYDWBvqIQBSxPI2lg6C7cAYXXYz76N7Wgj3sLwBECPeLSS62k12XVwnYYCgPzG5HmL3KLZOQnLAYrMsEbaGLYJJ90H9PQMjB3sjbQ8auFPGeAv1a9ZrHTsSG26uroL8EeZyI7URp5AWlar/Ny2APnpzi7Y+akd3ncR1693ycRKtvujs+EWALl+lHKfZVkB4zpC2+QDOn6GmjwaNrzIa08akIQFojqbgEBgpXyDNyzQ6dPAaK9TjFAdnzruAFXG+KcbwHDIdXGseQrQbsEc7tc21fDcA4jOntwU2FRLlQKoI4CA79ObCLd82ycAAZeXRmp/1ZgPuL5qnH4XXZZmA3Tm5VF83ZsLyL3u9cmb3YfnAdzweYK+unJv11DLAfj78Ft3a6PTIMIjCZeA6aGBEeDuYw/9/FzCFUALVfZkhZmfrLgACFwewih59MRfGBvTtGmAdU2gv1PsfIElrS16AIVcSiZLUQgnGQ8ElzLp426z1ztpGW56Nw6mUf8Aub8/N77khysAAAAASUVORK5CYII=';
+const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const S=Object.assign({brand:'BTS Camera',place:'',near:'',note:'',map:'sat',zoom:17,coord:'proj',vq:'720'},store.get('btscam',{}));
+const G={lat:null,lng:null,acc:null,place:'',near:'',geoAt:null,mapAt:null,proj:null};
+let myProjects=store.get('btscam_projects',[]),sharedProjects=[];
+let geoCache=store.get('btscam_geo',null);
+const LOGO=new Image();LOGO.onload=()=>drawOverlay();LOGO.src=LOGO_URI;
+let mapCanvas=null,facing='environment',stream=null,lastBlob=null,lastUrl=null,lastKind='photo',mode='photo';
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function toast(t){const e=$('toast');e.textContent=t;e.classList.add('show');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('show'),2500)}
+function open_(id){$(id).classList.add('show')}
+function close_(id){$(id).classList.remove('show');if(id==='viewer')$('vVid').pause()}
+document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>close_(b.dataset.close));
+function ask(msg){return new Promise(res=>{$('dlgMsg').textContent=msg;open_('dlg');
+  $('dlgYes').onclick=()=>{close_('dlg');res(true)};$('dlgNo').onclick=()=>{close_('dlg');res(false)}})}
 
 /* ---------- ກ້ອງ ---------- */
 async function startCam(){
@@ -111,61 +205,183 @@ async function startCam(){
     video.srcObject=stream;$('err').classList.remove('show');
   }catch(e){$('err').classList.add('show')}
 }
-$('flip').onclick=()=>{facing=facing==='environment'?'user':'environment';startCam()};
+$('flip').onclick=()=>{if(rec)return;facing=facing==='environment'?'user':'environment';startCam()};
 
-/* ---------- GPS ---------- */
-function setStatus(t,c){statusEl.textContent=t;statusEl.className=c}
-function dist(a,b,c,d){const R=6371e3,r=Math.PI/180,x=(d-b)*r*Math.cos((a+c)/2*r),y=(c-a)*r;return Math.hypot(x,y)*R}
-if('geolocation' in navigator){
-  navigator.geolocation.watchPosition(p=>{
-    G.lat=p.coords.latitude;G.lng=p.coords.longitude;G.acc=Math.round(p.coords.accuracy);
-    const inLaos=G.lat>LAOS.s&&G.lat<LAOS.n&&G.lng>LAOS.w&&G.lng<LAOS.e;
-    setStatus((inLaos?'GPS ✓ ':'GPS ✓ (ນອກລາວ) ')+'±'+G.acc+' ມ','ok');
-    if(!G.geoAt||dist(G.geoAt[0],G.geoAt[1],G.lat,G.lng)>80){G.geoAt=[G.lat,G.lng];reverseGeo()}
-    if(!G.mapAt||dist(G.mapAt[0],G.mapAt[1],G.lat,G.lng)>15){G.mapAt=[G.lat,G.lng];buildMap()}
-  },e=>setStatus('ບໍ່ໄດ້ຮັບ GPS: '+(e.code===1?'ບໍ່ອະນຸຍາດ':'ສັນຍານອ່ອນ'),'err'),
-  {enableHighAccuracy:true,maximumAge:3000,timeout:20000});
-}else setStatus('ເຄື່ອງນີ້ບໍ່ຮອງຮັບ GPS','err');
-
-/* ---------- ຊອກຊື່ສະຖານທີ່ (OpenStreetMap Nominatim) ---------- */
-async function reverseGeo(){
-  try{
-    const u=`https://nominatim.openstreetmap.org/reverse?format=jsonv2&zoom=18&accept-language=lo,en&lat=${G.lat}&lon=${G.lng}`;
-    const j=await (await fetch(u)).json(),a=j.address||{};
-    const dist=a.county||a.city_district||a.district||a.town||a.suburb||'';
-    const prov=a.state||a.province||a.city||'';
-    G.place=[dist,prov].filter(Boolean).filter((v,i,arr)=>arr.indexOf(v)===i).join(', ');
-    G.near=j.name||a.amenity||a.building||a.road||a.village||a.hamlet||'';
-  }catch(e){}
-}
-
-/* ---------- ແຜນທີ່ຂະໜາດນ້ອຍ (ຕໍ່ tile 3x3) ---------- */
+/* ---------- ແຜນທີ່ (Web Mercator) ---------- */
+const WP=(lat,lng,z)=>{const n=256*2**z,r=lat*Math.PI/180;return[(lng+180)/360*n,(1-Math.log(Math.tan(r)+1/Math.cos(r))/Math.PI)/2*n]};
+const LL=(x,y,z)=>{const n=256*2**z;return[Math.atan(Math.sinh(Math.PI*(1-2*y/n)))*180/Math.PI,x/n*360-180]};
+const mpp=(lat,z)=>156543.03392*Math.cos(lat*Math.PI/180)/2**z;
 function tileURL(z,x,y){
   return S.map==='osm'?`https://tile.openstreetmap.org/${z}/${x}/${y}.png`
     :`https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/${z}/${y}/${x}`;
 }
+function renderTiles(ctx,W,H,lat,lng,z){
+  ctx.fillStyle='#2b3a2e';ctx.fillRect(0,0,W,H);
+  const[px,py]=WP(lat,lng,z),ox=px-W/2,oy=py-H/2,n=2**z,jobs=[];
+  for(let tx=Math.floor(ox/256);tx<=Math.floor((ox+W)/256);tx++)for(let ty=Math.floor(oy/256);ty<=Math.floor((oy+H)/256);ty++){
+    if(ty<0||ty>=n)continue;
+    jobs.push(new Promise(res=>{const img=new Image();img.crossOrigin='anonymous';
+      img.onload=()=>{ctx.drawImage(img,tx*256-ox,ty*256-oy);res()};img.onerror=res;
+      img.src=tileURL(z,((tx%n)+n)%n,ty)}));
+  }
+  return Promise.all(jobs);
+}
 function buildMap(){
   if(S.map==='off'||G.lat==null){mapCanvas=null;return}
-  const z=+S.zoom,n=2**z,r=G.lat*Math.PI/180;
-  const px=(G.lng+180)/360*n*256,py=(1-Math.log(Math.tan(r)+1/Math.cos(r))/Math.PI)/2*n*256;
   const c=document.createElement('canvas');c.width=c.height=512;const x=c.getContext('2d');
-  x.fillStyle='#2b3a2e';x.fillRect(0,0,512,512);
-  const ox=px-256,oy=py-256,tx0=Math.floor(ox/256),ty0=Math.floor(oy/256);
-  let left=0;const jobs=[];
-  for(let tx=tx0;tx<=tx0+2;tx++)for(let ty=ty0;ty<=ty0+2;ty++){
-    left++;const img=new Image();img.crossOrigin='anonymous';
-    img.onload=()=>{x.drawImage(img,tx*256-ox,ty*256-oy);if(--left===0)done()};
-    img.onerror=()=>{if(--left===0)done()};
-    img.src=tileURL(z,((tx%n)+n)%n,ty);jobs.push(img);
-  }
-  function done(){
+  renderTiles(x,512,512,G.lat,G.lng,+S.zoom).then(()=>{
     x.font='600 14px sans-serif';x.fillStyle='#fffd';x.textAlign='right';
-    x.fillText(S.map==='osm'?'© OpenStreetMap':'© Esri, Maxar',500,500);
-    mapCanvas=c;
-  }
+    x.fillText(S.map==='osm'?'© OpenStreetMap':'© Esri, Maxar',380,378);mapCanvas=c;
+  });
+}
+// ໂຫຼດ tile ອ້ອມໂຄງການໄວ້ລ່ວງໜ້າ (ໃຊ້ຕອນອອບລາຍ)
+function precache(p){
+  if(!navigator.onLine||S.map==='off')return;
+  for(let z=15;z<=18;z++){const[px,py]=WP(p.lat,p.lng,z),n=2**z;
+    for(let dx=-1;dx<=1;dx++)for(let dy=-1;dy<=1;dy++){const tx=Math.floor(px/256)+dx,ty=Math.floor(py/256)+dy;
+      fetch(tileURL(z,((tx%n)+n)%n,ty),{mode:'cors'}).catch(()=>{})}}
 }
 
-/* ---------- ທຸງລາວ ---------- */
+/* ---------- ໂຄງການ + ລັດສະໝີ ---------- */
+function dist(a,b,c,d){const R=6371e3,r=Math.PI/180,x=(d-b)*r*Math.cos((a+c)/2*r),y=(c-a)*r;return Math.hypot(x,y)*R}
+const allProjects=()=>[...sharedProjects.map(p=>({...p,shared:true})),...myProjects];
+function checkProj(){
+  G.proj=null;if(G.lat==null)return;
+  let best=null;
+  for(const p of allProjects()){const d=dist(G.lat,G.lng,p.lat,p.lng);if(d<=p.r&&(!best||d<best.d))best={p,d}}
+  G.proj=best;updateStatus();
+}
+function saveProjects(){store.set('btscam_projects',myProjects);checkProj();renderList();drawOverlay()}
+async function loadShared(){
+  try{const r=await fetch('projects.json',{cache:'no-cache'});if(!r.ok)return;const j=await r.json();
+    sharedProjects=(Array.isArray(j)?j:j.projects||[]).filter(p=>p&&p.name&&isFinite(p.lat)&&isFinite(p.lng)).map((p,i)=>({id:'s'+i,name:String(p.name),lat:+p.lat,lng:+p.lng,r:+p.r||100,addr:p.addr||''}));
+    checkProj();renderList();
+  }catch(e){}
+}
+function fmtD(d){return d<1000?Math.round(d)+' ມ':(d/1000).toFixed(1)+' ກມ'}
+function renderList(){
+  const L=allProjects();
+  $('plist').innerHTML=L.length?L.map(p=>{
+    const d=G.lat==null?null:dist(G.lat,G.lng,p.lat,p.lng),inside=d!=null&&d<=p.r;
+    return `<li data-id="${esc(p.id)}"><div class="pinfo"><div class="pname">${esc(p.name)}</div>
+      <div class="pmeta">${p.lat.toFixed(6)}, ${p.lng.toFixed(6)} · ລັດສະໝີ ${fmtD(p.r)}${d!=null?' · ຫ່າງ '+fmtD(d):''}</div></div>
+      ${inside?'<span class="tag in">ຢູ່ໃນເຂດ</span>':''}${p.shared?'<span class="tag co">ບໍລິສັດ</span>':''}</li>`}).join('')
+    :'<li class="empty">ຍັງບໍ່ມີໂຄງການ. ກົດ "+ ເພີ່ມໂຄງການ" ເພື່ອເລີ່ມ.</li>';
+}
+$('plist').onclick=e=>{const li=e.target.closest('li[data-id]');if(!li)return;
+  const p=allProjects().find(x=>x.id===li.dataset.id);if(!p)return;
+  if(p.shared){toast('ໂຄງການຂອງບໍລິສັດ ແກ້ໄຂໄດ້ໃນໄຟລ໌ projects.json');return}
+  editProj(p)};
+$('openProj').onclick=()=>{renderList();open_('projSheet')};
+
+let editing=null;
+const RADII=[50,100,200,300,500,1000];
+$('rChips').innerHTML=RADII.map(r=>`<button data-r="${r}">${fmtD(r)}</button>`).join('');
+$('rChips').onclick=e=>{const b=e.target.closest('button');if(!b)return;$('pR').value=b.dataset.r;drawPMap()};
+function syncChips(){const r=+$('pR').value;$('rChips').querySelectorAll('button').forEach(b=>b.classList.toggle('on',+b.dataset.r===r))}
+function editProj(p){
+  editing=p||null;
+  $('peTitle').textContent=p?'ແກ້ໄຂໂຄງການ':'ເພີ່ມໂຄງການ';
+  $('pName').value=p?p.name:'';$('pAddr').value=p?p.addr||'':(G.place||'');
+  $('pLat').value=p?p.lat:(G.lat!=null?G.lat.toFixed(6):'');
+  $('pLng').value=p?p.lng:(G.lng!=null?G.lng.toFixed(6):'');
+  $('pR').value=p?p.r:100;$('pDel').classList.toggle('hide',!p);
+  open_('projEdit');requestAnimationFrame(drawPMap);
+}
+$('addProj').onclick=()=>editProj(null);
+$('useHere').onclick=()=>{if(G.lat==null){toast('ຍັງບໍ່ໄດ້ຮັບສັນຍານ GPS');return}
+  $('pLat').value=G.lat.toFixed(6);$('pLng').value=G.lng.toFixed(6);drawPMap()};
+['pLat','pLng','pR'].forEach(id=>$(id).addEventListener('input',()=>{clearTimeout(drawPMap._t);drawPMap._t=setTimeout(drawPMap,400)}));
+let pmZ=17,pmTok=0;
+function drawPMap(){
+  syncChips();
+  const cv=$('pMap'),d=devicePixelRatio||1,W=cv.clientWidth,H=cv.clientHeight;if(!W)return;
+  cv.width=W*d;cv.height=H*d;const x=cv.getContext('2d');x.scale(d,d);
+  const lat=parseFloat($('pLat').value),lng=parseFloat($('pLng').value),r=Math.max(10,+$('pR').value||100);
+  if(!isFinite(lat)||!isFinite(lng)){x.fillStyle='#222';x.fillRect(0,0,W,H);x.fillStyle='#aaa';x.font='15px sans-serif';x.textAlign='center';x.fillText('ໃສ່ພິກັດ ຫຼື ກົດ "ໃຊ້ຈຸດທີ່ຢູ່ປັດຈຸບັນ"',W/2,H/2);return}
+  pmZ=Math.max(10,Math.min(19,Math.floor(Math.log2(156543.03392*Math.cos(lat*Math.PI/180)*Math.min(W,H)/(r*2.8)))));
+  const tok=++pmTok;
+  renderTiles(x,W,H,lat,lng,pmZ).then(()=>{
+    if(tok!==pmTok)return;
+    const rp=r/mpp(lat,pmZ);
+    x.fillStyle='#e3c46a33';x.strokeStyle='#e3c46a';x.lineWidth=2.5;x.beginPath();x.arc(W/2,H/2,rp,0,7);x.fill();x.stroke();
+    x.fillStyle='#e8213b';x.beginPath();x.arc(W/2,H/2,7,0,7);x.fill();x.strokeStyle='#fff';x.lineWidth=2;x.stroke();
+    if(G.lat!=null){const[a,b]=WP(lat,lng,pmZ),[c,e]=WP(G.lat,G.lng,pmZ),ux=W/2+c-a,uy=H/2+e-b;
+      if(ux>-10&&ux<W+10&&uy>-10&&uy<H+10){x.fillStyle='#0a84ff';x.beginPath();x.arc(ux,uy,6,0,7);x.fill();x.strokeStyle='#fff';x.stroke()}}
+    x.fillStyle='#000a';x.fillRect(0,H-22,W,22);x.fillStyle='#fff';x.font='12px sans-serif';x.textAlign='left';
+    x.fillText(navigator.onLine?'ແຕະເພື່ອຍ້າຍຈຸດ':'ອອບລາຍ: ແຜນທີ່ອາດບໍ່ຂຶ້ນ ແຕ່ບັນທຶກໄດ້',8,H-7);
+  });
+}
+$('pMap').addEventListener('click',e=>{
+  const lat=parseFloat($('pLat').value),lng=parseFloat($('pLng').value);if(!isFinite(lat)||!isFinite(lng))return;
+  const b=$('pMap').getBoundingClientRect(),[px,py]=WP(lat,lng,pmZ);
+  const[nl,ng]=LL(px+e.clientX-b.left-b.width/2,py+e.clientY-b.top-b.height/2,pmZ);
+  $('pLat').value=nl.toFixed(6);$('pLng').value=ng.toFixed(6);drawPMap();
+});
+$('pSave').onclick=()=>{
+  const name=$('pName').value.trim(),lat=parseFloat($('pLat').value),lng=parseFloat($('pLng').value),r=Math.round(+$('pR').value);
+  if(!name)return toast('ກະລຸນາໃສ່ຊື່ໂຄງການ');
+  if(!isFinite(lat)||lat<-90||lat>90||!isFinite(lng)||lng<-180||lng>180)return toast('ພິກັດບໍ່ຖືກຕ້ອງ');
+  if(!(r>=10))return toast('ລັດສະໝີຕ້ອງ 10 ແມັດຂຶ້ນໄປ');
+  const p={id:editing?editing.id:'p'+Date.now().toString(36),name,lat,lng,r,addr:$('pAddr').value.trim()};
+  if(editing)myProjects=myProjects.map(x=>x.id===p.id?p:x);else myProjects.push(p);
+  saveProjects();precache(p);close_('projEdit');toast('ບັນທຶກໂຄງການແລ້ວ');
+};
+$('pDel').onclick=async()=>{if(!editing)return;
+  if(!await ask(`ລຶບໂຄງການ "${editing.name}" ອອກຈາກເຄື່ອງນີ້ບໍ?`))return;
+  myProjects=myProjects.filter(x=>x.id!==editing.id);saveProjects();close_('projEdit');toast('ລຶບແລ້ວ')};
+$('expProj').onclick=async()=>{
+  if(!myProjects.length)return toast('ບໍ່ມີໂຄງການໃນເຄື່ອງ');
+  const f=new File([JSON.stringify({app:'BTS Camera',projects:myProjects},null,2)],'bts-projects.json',{type:'application/json'});
+  if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],title:'ໂຄງການ BTS Camera'});return}catch(e){if(e.name==='AbortError')return}}
+  download(f,f.name);
+};
+$('impProj').onclick=()=>$('impFile').click();
+$('impFile').onchange=async e=>{
+  const f=e.target.files[0];e.target.value='';if(!f)return;
+  try{const j=JSON.parse(await f.text()),L=(Array.isArray(j)?j:j.projects||[]);let n=0;
+    for(const q of L){if(!q||!q.name||!isFinite(q.lat)||!isFinite(q.lng))continue;
+      const p={id:q.id&&!String(q.id).startsWith('s')?String(q.id):'p'+Date.now().toString(36)+n,name:String(q.name),lat:+q.lat,lng:+q.lng,r:+q.r||100,addr:q.addr||''};
+      const i=myProjects.findIndex(x=>x.id===p.id);if(i>=0)myProjects[i]=p;else myProjects.push(p);n++}
+    saveProjects();toast(`ນຳເຂົ້າ ${n} ໂຄງການ`);
+  }catch(err){toast('ໄຟລ໌ບໍ່ຖືກຕ້ອງ')}
+};
+
+/* ---------- GPS ---------- */
+function setStatus(t,c){statusEl.textContent=t;statusEl.className=c}
+function updateStatus(){
+  if(G.lat==null)return;
+  if(G.proj)return setStatus(`⌖ ${G.proj.p.name} · ${fmtD(G.proj.d)}`,'proj');
+  const inLaos=G.lat>LAOS.s&&G.lat<LAOS.n&&G.lng>LAOS.w&&G.lng<LAOS.e;
+  setStatus((inLaos?'GPS ✓ ':'GPS ✓ (ນອກລາວ) ')+'±'+G.acc+' ມ'+(navigator.onLine?'':' · ອອບລາຍ'),'ok');
+}
+if('geolocation' in navigator){
+  navigator.geolocation.watchPosition(p=>{
+    G.lat=p.coords.latitude;G.lng=p.coords.longitude;G.acc=Math.round(p.coords.accuracy);
+    checkProj();updateStatus();
+    if(geoCache&&!G.place&&dist(geoCache.lat,geoCache.lng,G.lat,G.lng)<3000){G.place=geoCache.place;G.near=geoCache.near}
+    if(!G.geoAt||dist(G.geoAt[0],G.geoAt[1],G.lat,G.lng)>80)reverseGeo();
+    if(!G.mapAt||dist(G.mapAt[0],G.mapAt[1],G.lat,G.lng)>15){G.mapAt=[G.lat,G.lng];buildMap()}
+  },e=>setStatus('ບໍ່ໄດ້ຮັບ GPS: '+(e.code===1?'ບໍ່ອະນຸຍາດ':'ສັນຍານອ່ອນ'),'err'),
+  {enableHighAccuracy:true,maximumAge:3000,timeout:20000});
+}else setStatus('ເຄື່ອງນີ້ບໍ່ຮອງຮັບ GPS','err');
+addEventListener('online',()=>{G.geoAt=null;updateStatus()});addEventListener('offline',updateStatus);
+
+/* ---------- ຊື່ສະຖານທີ່ (OpenStreetMap Nominatim) ---------- */
+async function reverseGeo(){
+  if(!navigator.onLine)return;
+  const lat=G.lat,lng=G.lng;
+  try{
+    const u=`https://nominatim.openstreetmap.org/reverse?format=jsonv2&zoom=18&accept-language=lo,en&lat=${lat}&lon=${lng}`;
+    const j=await (await fetch(u)).json(),a=j.address||{};
+    const d=a.county||a.city_district||a.district||a.town||a.suburb||'',pv=a.state||a.province||a.city||'';
+    G.place=[d,pv].filter(Boolean).filter((v,i,arr)=>arr.indexOf(v)===i).join(', ');
+    G.near=j.name||a.amenity||a.building||a.road||a.village||a.hamlet||'';
+    G.geoAt=[lat,lng];geoCache={lat,lng,place:G.place,near:G.near};store.set('btscam_geo',geoCache);
+  }catch(e){}
+}
+
+/* ---------- ທຸງລາວ + ເຄື່ອງມືແຕ້ມ ---------- */
 function flag(x,X,Y,w){
   const h=w*2/3;x.save();
   x.fillStyle='#CE1126';x.fillRect(X,Y,w,h);
@@ -173,57 +389,61 @@ function flag(x,X,Y,w){
   x.fillStyle='#fff';x.beginPath();x.arc(X+w/2,Y+h/2,h*0.2,0,7);x.fill();x.restore();
 }
 function rr(x,X,Y,w,h,r){x.beginPath();x.roundRect?x.roundRect(X,Y,w,h,r):x.rect(X,Y,w,h)}
-function fit(x,t,max,size,weight){let s=size;do{x.font=`${weight} ${s}px 'Noto Sans Lao',sans-serif`}while(x.measureText(t).width>max&&--s>12);return s}
+function fit(x,t,max,size,weight){let s=size;do{x.font=`${weight} ${s}px 'Noto Sans Lao',sans-serif`}while(x.measureText(t).width>max&&--s>10);return s}
 
-/* ---------- ແຕ້ມແຖບຂໍ້ມູນ (ໃຊ້ທັງ preview ແລະ ຮູບຈິງ) ---------- */
+/* ---------- ແຖບຂໍ້ມູນເທິງຮູບ/ວີດີໂອ ---------- */
 function stamp(x,W,H){
   const k=Math.min(W,H*0.75)/1080,m=28*k,now=new Date();
   const p2=n=>String(n).padStart(2,'0');
   const date=`${DAYS[now.getDay()]}, ${p2(now.getDate())}/${p2(now.getMonth()+1)}/${now.getFullYear()}`;
   const time=`${p2(now.getHours())}:${p2(now.getMinutes())}:${p2(now.getSeconds())}`;
   const off=-now.getTimezoneOffset(),tz=`GMT${off>=0?'+':'-'}${p2(Math.floor(Math.abs(off)/60))}:${p2(Math.abs(off)%60)}`;
-  const place=S.place||G.place||'ກຳລັງຊອກຫາສະຖານທີ່…';
+  const P=G.proj&&G.proj.p;
+  const place=S.place||G.place||(P&&P.addr)||'ກຳລັງຊອກຫາສະຖານທີ່…';
   const near=S.near||G.near;
-  const ll=G.lat==null?'ກຳລັງຮັບສັນຍານ GPS…':`Lat ${G.lat.toFixed(6)}  Long ${G.lng.toFixed(6)}  ±${G.acc} ມ`;
-  const lines=4+(near?1:0)+(S.note?1:0)-1;
-  const boxH=(96+lines*50)*k,mapS=S.map==='off'?0:boxH;
+  let ll;
+  if(G.lat==null)ll='ກຳລັງຮັບສັນຍານ GPS…';
+  else if(P&&S.coord==='proj')ll=`Lat ${P.lat.toFixed(6)}  Long ${P.lng.toFixed(6)}  (ຈຸດໂຄງການ)`;
+  else ll=`Lat ${G.lat.toFixed(6)}  Long ${G.lng.toFixed(6)}  ±${G.acc} ມ`;
+  const lines=3+(near?1:0)+(S.note?1:0)+(P?1:0);
+  const boxH=(96+lines*50)*k,mapS=S.map==='off'?0:Math.min(boxH,W*0.32);
   const by=H-m-boxH,bx=m+(mapS?mapS+m*0.6:0),bw=W-bx-m;
-  // ແຜນທີ່
   if(mapS){
-    x.save();rr(x,m,by,mapS,mapS,22*k);x.clip();
-    if(mapCanvas)x.drawImage(mapCanvas,128,128,256,256,m,by,mapS,mapS);
-    else{x.fillStyle='#2b3a2e';x.fillRect(m,by,mapS,mapS)}
+    const my=by+boxH-mapS;
+    x.save();rr(x,m,my,mapS,mapS,22*k);x.clip();
+    if(mapCanvas)x.drawImage(mapCanvas,128,128,256,256,m,my,mapS,mapS);
+    else{x.fillStyle='#2b3a2e';x.fillRect(m,my,mapS,mapS)}
     x.restore();
-    const cx=m+mapS/2,cy=by+mapS/2;
-    x.fillStyle='#4aa3ff55';x.beginPath();x.arc(cx,cy+8*k,26*k,0,7);x.fill();
-    x.fillStyle='#e8213b';x.beginPath();x.arc(cx,cy-30*k,24*k,Math.PI*0.85,Math.PI*2.15);x.lineTo(cx,cy+6*k);x.closePath();x.fill();
-    x.fillStyle='#fff';x.beginPath();x.arc(cx,cy-30*k,9*k,0,7);x.fill();
+    const cx=m+mapS/2,cy=my+mapS/2,q=mapS/320;
+    x.fillStyle='#4aa3ff55';x.beginPath();x.arc(cx,cy+8*q,26*q,0,7);x.fill();
+    x.fillStyle='#e8213b';x.beginPath();x.arc(cx,cy-30*q,24*q,Math.PI*0.85,Math.PI*2.15);x.lineTo(cx,cy+6*q);x.closePath();x.fill();
+    x.fillStyle='#fff';x.beginPath();x.arc(cx,cy-30*q,9*q,0,7);x.fill();
   }
-  // ກ່ອງຂໍ້ມູນ
   x.fillStyle='rgba(20,22,28,.62)';rr(x,bx,by,bw,boxH,22*k);x.fill();
   // ປ້າຍຊື່ແອບ
-  x.font=`700 ${34*k}px 'Noto Sans Lao',sans-serif`;
+  x.font=`700 ${30*k}px 'Noto Sans Lao',sans-serif`;
   const bt=S.brand,tw=x.measureText(bt).width,pw=tw+90*k,ph=60*k,pxX=W-m-pw,pyY=by-ph-14*k;
   x.fillStyle='rgba(20,22,28,.7)';rr(x,pxX,pyY,pw,ph,ph/2);x.fill();
   x.strokeStyle='#d9b85c88';x.lineWidth=2*k;x.stroke();
   if(LOGO.complete&&LOGO.naturalWidth)x.drawImage(LOGO,pxX+8*k,pyY+7*k,46*k,46*k);
-  x.textAlign='left';x.font=`700 ${30*k}px 'Noto Sans Lao',sans-serif`;x.fillStyle='#f0d27a';x.fillText(bt,pxX+60*k,pyY+41*k);
+  x.textAlign='left';x.fillStyle='#f0d27a';x.fillText(bt,pxX+60*k,pyY+41*k);
   // ຂໍ້ຄວາມ
   const tx=bx+26*k,maxW=bw-52*k;let y=by+60*k;
-  const fw=48*k;fit(x,place,maxW-fw-16*k,40*k,700);x.fillStyle='#fff';x.fillText(place,tx,y);
+  if(P){const t='ໂຄງການ: '+P.name;fit(x,t,maxW,36*k,700);x.fillStyle='#f0d27a';x.fillText(t,tx,y);y+=52*k}
+  const fw=48*k;fit(x,place,maxW-fw-16*k,38*k,700);x.fillStyle='#fff';x.fillText(place,tx,y);
   flag(x,Math.min(tx+x.measureText(place).width+14*k,bx+bw-fw-20*k),y-30*k,fw);
   y+=54*k;
   if(near){const t='ໃກ້ '+near;fit(x,t,maxW,30*k,400);x.fillStyle='#e6e6e6';x.fillText(t,tx,y);y+=50*k}
   fit(x,ll,maxW,33*k,700);x.fillStyle='#fff';x.fillText(ll,tx,y);y+=52*k;
   const a=date+', ',b=time,c=' '+tz;
-  fit(x,a+b+c,maxW,31*k,400);const fs=parseFloat(x.font.match(/(\d+(\.\d+)?)px/)[1]);
+  const fs=fit(x,a+b+c+'   ',maxW,31*k,400);
   x.fillStyle='#e6e6e6';x.fillText(a,tx,y);let cx2=tx+x.measureText(a).width;
-  x.font=`700 ${fs*1.12}px 'Noto Sans Lao',sans-serif`;x.fillStyle='#fff';x.fillText(b,cx2,y);cx2+=x.measureText(b).width;
+  x.font=`700 ${fs*1.1}px 'Noto Sans Lao',sans-serif`;x.fillStyle='#fff';x.fillText(b,cx2,y);cx2+=x.measureText(b).width;
   x.font=`400 ${fs*0.85}px 'Noto Sans Lao',sans-serif`;x.fillStyle='#cfcfcf';x.fillText(c,cx2,y);
   if(S.note){y+=48*k;fit(x,S.note,maxW,28*k,600);x.fillStyle='#ffd166';x.fillText(S.note,tx,y)}
 }
 
-/* ---------- Preview ທຸກວິນາທີ ---------- */
+/* ---------- Preview ---------- */
 function drawOverlay(){
   const r=ov.getBoundingClientRect(),d=devicePixelRatio||1,barH=$('bar').offsetHeight;
   ov.width=r.width*d;ov.height=r.height*d;const x=ov.getContext('2d');
@@ -231,59 +451,101 @@ function drawOverlay(){
 }
 setInterval(drawOverlay,1000);addEventListener('resize',drawOverlay);
 
+/* ---------- ຜົນລັບ (ຮູບ / ວີດີໂອ) ---------- */
+function fname(ext){const d=new Date(),p2=n=>String(n).padStart(2,'0');
+  const pj=G.proj?G.proj.p.name.replace(/[\\/:*?"<>|\s]+/g,'_').slice(0,30)+'_':'';
+  return `BTS_${pj}${d.getFullYear()}${p2(d.getMonth()+1)}${p2(d.getDate())}_${p2(d.getHours())}${p2(d.getMinutes())}${p2(d.getSeconds())}.${ext}`}
+function showResult(blob,kind,thumbUrl){
+  lastBlob=blob;lastKind=kind;if(lastUrl)URL.revokeObjectURL(lastUrl);lastUrl=URL.createObjectURL(blob);
+  lastBlob.fname=fname(kind==='video'?(blob.type.includes('mp4')?'mp4':'webm'):'jpg');
+  $('thumb').style.backgroundImage=`url(${thumbUrl||lastUrl})`;
+  $('vImg').classList.toggle('hide',kind!=='photo');$('vVid').classList.toggle('hide',kind!=='video');
+  if(kind==='photo')$('vImg').src=lastUrl;else $('vVid').src=lastUrl;
+  open_('viewer');
+}
+function download(blob,name){const a=document.createElement('a'),u=URL.createObjectURL(blob);a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),5000)}
+$('vSave').onclick=()=>lastBlob&&download(lastBlob,lastBlob.fname);
+$('vShare').onclick=async()=>{
+  if(!lastBlob)return;const f=new File([lastBlob],lastBlob.fname,{type:lastBlob.type});
+  if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],title:'BTS Camera'})}catch(e){}}
+  else download(lastBlob,lastBlob.fname);
+};
+$('thumb').onclick=()=>{if(lastUrl)open_('viewer')};
+
 /* ---------- ຖ່າຍຮູບ ---------- */
 function compose(src,w,h){
   const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');
   x.drawImage(src,0,0,w,h);stamp(x,w,h);
-  c.toBlob(b=>{
-    lastBlob=b;if(lastUrl)URL.revokeObjectURL(lastUrl);lastUrl=URL.createObjectURL(b);
-    $('thumb').style.backgroundImage=`url(${lastUrl})`;$('vImg').src=lastUrl;$('viewer').classList.add('show');
-  },'image/jpeg',0.92);
+  c.toBlob(b=>showResult(b,'photo'),'image/jpeg',0.92);
 }
-$('shutter').onclick=()=>{
-  if(!video.videoWidth){$('file').click();return}
-  $('flash').style.opacity=1;setTimeout(()=>$('flash').style.opacity=0,120);
-  compose(video,video.videoWidth,video.videoHeight);
-};
-$('pick').onclick=()=>$('file').click();
+$('pick').onclick=$('errPick').onclick=()=>$('file').click();
 $('file').onchange=e=>{
   const f=e.target.files[0];if(!f)return;const img=new Image();
   img.onload=()=>{compose(img,img.naturalWidth,img.naturalHeight);URL.revokeObjectURL(img.src)};
   img.src=URL.createObjectURL(f);e.target.value='';
 };
-$('thumb').onclick=()=>{if(lastUrl)$('viewer').classList.add('show')};
 
-/* ---------- ບັນທຶກ / ແບ່ງປັນ ---------- */
-function fname(){const d=new Date();return 'BTS_'+d.toISOString().slice(0,19).replace(/[-:T]/g,'')+'.jpg'}
-$('vSave').onclick=()=>{const a=document.createElement('a');a.href=lastUrl;a.download=fname();document.body.appendChild(a);a.click();a.remove()};
-$('vShare').onclick=async()=>{
-  const f=new File([lastBlob],fname(),{type:'image/jpeg'});
-  if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],title:'BTS Camera'})}catch(e){}}
-  else $('vSave').onclick();
+/* ---------- ບັນທຶກວີດີໂອ ---------- */
+let rec=null,recRAF=0,recTimer=0,recAudio=null,recCanvas=null;
+function setMode(m){if(rec)return;mode=m;$('mPhoto').classList.toggle('on',m==='photo');$('mVideo').classList.toggle('on',m==='video');
+  $('shutter').className=m==='video'?'video':'';$('pick').classList.toggle('hide',m==='video')}
+$('mPhoto').onclick=()=>setMode('photo');$('mVideo').onclick=()=>setMode('video');
+async function startRec(){
+  if(!video.videoWidth)return toast('ກ້ອງຍັງບໍ່ພ້ອມ');
+  if(!window.MediaRecorder||!HTMLCanvasElement.prototype.captureStream)return toast('ເຄື່ອງນີ້ບໍ່ຮອງຮັບການບັນທຶກວີດີໂອ');
+  const vw=video.videoWidth,vh=video.videoHeight,sc=Math.min(1,(+S.vq===1080?1920:1280)/Math.max(vw,vh));
+  recCanvas=document.createElement('canvas');recCanvas.width=Math.round(vw*sc/2)*2;recCanvas.height=Math.round(vh*sc/2)*2;
+  const x=recCanvas.getContext('2d'),W=recCanvas.width,H=recCanvas.height;
+  const draw=()=>{x.drawImage(video,0,0,W,H);stamp(x,W,H);recRAF=requestAnimationFrame(draw)};draw();
+  const cs=recCanvas.captureStream(30);
+  try{recAudio=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true}});recAudio.getAudioTracks().forEach(t=>cs.addTrack(t))}
+  catch(e){recAudio=null;toast('ບໍ່ມີສຽງ: ບໍ່ໄດ້ອະນຸຍາດໄມໂຄຣໂຟນ')}
+  const types=['video/mp4;codecs=avc1.42E01E,mp4a.40.2','video/mp4;codecs=avc1','video/mp4','video/webm;codecs=vp9,opus','video/webm;codecs=vp8,opus','video/webm'];
+  const mt=types.find(t=>MediaRecorder.isTypeSupported(t))||'';
+  let mr;try{mr=new MediaRecorder(cs,{...(mt?{mimeType:mt}:{}),videoBitsPerSecond:+S.vq===1080?6e6:3.5e6})}catch(e){mr=new MediaRecorder(cs)}
+  const chunks=[];mr.ondataavailable=e=>{if(e.data&&e.data.size)chunks.push(e.data)};
+  mr.onstop=()=>{
+    cancelAnimationFrame(recRAF);clearInterval(recTimer);
+    if(recAudio)recAudio.getTracks().forEach(t=>t.stop());recAudio=null;
+    const th=recCanvas.toDataURL('image/jpeg',0.6);
+    const type=(mr.mimeType||mt||'video/webm').split(';')[0];
+    rec=null;$('shutter').className='video';$('recInfo').classList.remove('show');$('modes').classList.remove('hide');
+    showResult(new Blob(chunks,{type}),'video',th);
+  };
+  mr.start(1000);rec=mr;
+  const t0=Date.now();$('recInfo').textContent='● 00:00';$('recInfo').classList.add('show');$('modes').classList.add('hide');
+  $('shutter').className='rec';
+  recTimer=setInterval(()=>{const s=Math.floor((Date.now()-t0)/1000);$('recInfo').textContent=`● ${String(Math.floor(s/60)).padStart(2,'0')}:${String(s%60).padStart(2,'0')}`},500);
+}
+function stopRec(){if(rec&&rec.state!=='inactive')rec.stop()}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stopRec()});
+
+$('shutter').onclick=()=>{
+  if(mode==='video'){rec?stopRec():startRec();return}
+  if(!video.videoWidth){$('file').click();return}
+  $('flash').style.opacity=1;setTimeout(()=>$('flash').style.opacity=0,120);
+  compose(video,video.videoWidth,video.videoHeight);
 };
-$('vClose').onclick=()=>$('viewer').classList.remove('show');
 
 /* ---------- ຕັ້ງຄ່າ ---------- */
-$('openSet').onclick=()=>{
-  $('sBrand').value=S.brand;$('sPlace').value=S.place;$('sNear').value=S.near;$('sNote').value=S.note;
-  $('sMap').value=S.map;$('sZoom').value=S.zoom;$('sheet').classList.add('show');
-};
+const SF={sBrand:'brand',sPlace:'place',sNear:'near',sNote:'note',sCoord:'coord',sMap:'map',sZoom:'zoom',sVq:'vq'};
+$('openSet').onclick=()=>{for(const id in SF)$(id).value=S[SF[id]];open_('sheet')};
 $('saveSet').onclick=()=>{
   const old=S.map+S.zoom;
-  Object.assign(S,{brand:$('sBrand').value.trim()||'BTS Camera',place:$('sPlace').value.trim(),near:$('sNear').value.trim(),note:$('sNote').value.trim(),map:$('sMap').value,zoom:+$('sZoom').value});
-  try{localStorage.setItem('btscam',JSON.stringify(S))}catch(e){}
+  for(const id in SF)S[SF[id]]=$(id).value.trim();
+  S.brand=S.brand||'BTS Camera';S.zoom=+S.zoom;store.set('btscam',S);
   if(old!==S.map+S.zoom)buildMap();
-  $('sheet').classList.remove('show');drawOverlay();
+  close_('sheet');drawOverlay();
 };
 
-document.fonts&&document.fonts.load("700 20px 'Noto Sans Lao'").then(drawOverlay);
-/* ---------- PWA: ຕິດຕັ້ງເປັນແອບ ---------- */
+/* ---------- PWA ---------- */
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 let installEvt=null;
-addEventListener('beforeinstallprompt',e=>{e.preventDefault();installEvt=e;$('installBtn').style.display=''});
-$('installBtn').onclick=async()=>{if(!installEvt)return;installEvt.prompt();await installEvt.userChoice;installEvt=null;$('installBtn').style.display='none'};
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();installEvt=e;$('installBtn').classList.remove('hide')});
+$('installBtn').onclick=async()=>{if(!installEvt)return;installEvt.prompt();await installEvt.userChoice;installEvt=null;$('installBtn').classList.add('hide')};
 
-startCam();drawOverlay();
+document.fonts&&document.fonts.load("700 20px 'Noto Sans Lao'").then(drawOverlay);
+loadShared();startCam();drawOverlay();
 }
 </script>
 </body>
