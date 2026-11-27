@@ -69,6 +69,11 @@ input[type=text],input[type=number],select{width:100%;font:16px 'Noto Sans Lao',
 #dlg.show{display:flex}
 #toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 170px);transform:translateX(-50%);background:#222e;padding:10px 16px;border-radius:12px;font-size:14px;z-index:30;opacity:0;transition:opacity .3s;pointer-events:none;max-width:90vw;text-align:center}
 #toast.show{opacity:1}
+#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:6px;margin-top:12px}
+#grid button{position:relative;aspect-ratio:1;border:0;border-radius:8px;background:#222 center/cover;padding:0}
+#grid button span{position:absolute;right:4px;bottom:4px;background:#000b;color:#fff;font-size:11px;padding:1px 6px;border-radius:8px}
+#grid .empty{grid-column:1/-1}
+#viewer .btn{padding:0 4px;font-size:15px;white-space:nowrap}
 @media (orientation:landscape) and (max-height:600px){
 #bar{left:auto;top:0;right:0;bottom:0;width:calc(env(safe-area-inset-right) + 116px);padding:10px calc(env(safe-area-inset-right) + 10px) 10px 10px;display:flex;flex-direction:column;justify-content:center}
 #modes{flex-direction:column;align-items:center;margin:0 0 16px}
@@ -101,7 +106,7 @@ input[type=text],input[type=number],select{width:100%;font:16px 'Noto Sans Lao',
     </div>
   </div>
 </div>
-<input type="file" id="file" accept="image/*" capture="environment" class="hide">
+<input type="file" id="file" accept="image/*" class="hide">
 <input type="file" id="impFile" accept=".json,application/json" class="hide">
 <div id="flash"></div>
 <div id="toast"></div>
@@ -165,13 +170,24 @@ input[type=text],input[type=number],select{width:100%;font:16px 'Noto Sans Lao',
   </div>
 </div>
 
+<!-- ຄັງຮູບ -->
+<div id="gallery" class="sheet">
+  <div class="card">
+    <h3><span>ຄັງຮູບ <small id="gCount" style="color:#999;font-size:14px"></small></span> <button class="x" data-close="gallery">✕</button></h3>
+    <div class="row"><button class="btn gold" id="gPick">ເລືອກຮູບຈາກຄັງຮູບໂທລະສັບ</button></div>
+    <div id="grid"></div>
+    <div class="hint">ຮູບ ແລະ ວີດີໂອທີ່ຖ່າຍດ້ວຍ BTS Camera ເກັບໄວ້ໃນແອບ, ເບິ່ງໄດ້ເຖິງບໍ່ມີເນັດ. ເປີດຮູບ ແລ້ວກົດ "ແບ່ງປັນ" → "ບັນທຶກຮູບ / Save" ເພື່ອເກັບລົງຄັງຮູບໂທລະສັບ.</div>
+  </div>
+</div>
+
 <!-- ເບິ່ງຜົນ -->
 <div id="viewer" class="sheet">
   <img id="vImg" alt="ຮູບທີ່ຖ່າຍ">
   <video id="vVid" controls playsinline class="hide"></video>
-  <div class="card"><div class="row">
+  <div class="card"><div id="vMeta" class="hint" style="text-align:center;margin:0 0 4px"></div><div class="row">
     <button class="btn" id="vSave">ດາວໂຫຼດ</button>
     <button class="btn" id="vShare">ແບ່ງປັນ</button>
+    <button class="btn red" id="vDel">ລຶບ</button>
     <button class="btn gray" data-close="viewer">ປິດ</button>
   </div></div>
 </div>
@@ -197,7 +213,7 @@ const G={lat:null,lng:null,acc:null,place:'',near:'',geoAt:null,mapAt:null,proj:
 let myProjects=store.get('btscam_projects',[]),sharedProjects=[];
 let geoCache=store.get('btscam_geo',null);
 const LOGO=new Image();LOGO.onload=()=>drawOverlay();LOGO.src=LOGO_URI;
-let mapCanvas=null,facing='environment',stream=null,lastBlob=null,lastUrl=null,lastKind='photo',mode='photo';
+let mapCanvas=null,facing='environment',stream=null,lastUrl=null,cur=null,gItems=[],mode='photo';
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function toast(t){const e=$('toast');e.textContent=t;e.classList.add('show');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('show'),2500)}
 function open_(id){$(id).classList.add('show')}
@@ -467,28 +483,55 @@ addEventListener('orientationchange',()=>setTimeout(drawOverlay,300));
 function fname(ext){const d=new Date(),p2=n=>String(n).padStart(2,'0');
   const pj=G.proj?G.proj.p.name.replace(/[\\/:*?"<>|\s]+/g,'_').slice(0,30)+'_':'';
   return `BTS_${pj}${d.getFullYear()}${p2(d.getMonth()+1)}${p2(d.getDate())}_${p2(d.getHours())}${p2(d.getMinutes())}${p2(d.getSeconds())}.${ext}`}
-function showResult(blob,kind,thumbUrl){
-  lastBlob=blob;lastKind=kind;if(lastUrl)URL.revokeObjectURL(lastUrl);lastUrl=URL.createObjectURL(blob);
-  lastBlob.fname=fname(kind==='video'?(blob.type.includes('mp4')?'mp4':'webm'):'jpg');
-  $('thumb').style.backgroundImage=`url(${thumbUrl||lastUrl})`;
-  $('vImg').classList.toggle('hide',kind!=='photo');$('vVid').classList.toggle('hide',kind!=='video');
-  if(kind==='photo')$('vImg').src=lastUrl;else $('vVid').src=lastUrl;
+/* ---------- ຄັງຮູບໃນແອບ (IndexedDB, ໃຊ້ອອບລາຍໄດ້) ---------- */
+const DB=(()=>{let p;const op=()=>p||(p=new Promise((res,rej)=>{const r=indexedDB.open('btscam',1);
+    r.onupgradeneeded=()=>r.result.createObjectStore('media',{keyPath:'id'});r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)}));
+  const tx=async(m,f)=>{const d=await op();return new Promise((res,rej)=>{const t=d.transaction('media',m),q=f(t.objectStore('media'));
+    t.oncomplete=()=>res(q&&q.result);t.onerror=()=>rej(t.error);t.onabort=()=>rej(t.error)})};
+  return{put:v=>tx('readwrite',s=>s.put(v)),del:id=>tx('readwrite',s=>s.delete(id)),all:()=>tx('readonly',s=>s.getAll())}})();
+try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
+function mkThumb(src){const c=document.createElement('canvas'),s=240/Math.max(src.width,src.height);
+  c.width=Math.round(src.width*s);c.height=Math.round(src.height*s);c.getContext('2d').drawImage(src,0,0,c.width,c.height);return c.toDataURL('image/jpeg',0.7)}
+function setThumb(t){$('thumb').style.backgroundImage=t?`url(${t})`:''}
+async function showResult(blob,kind,thumb){
+  const item={id:Date.now(),blob,kind,thumb,t:Date.now(),proj:G.proj?G.proj.p.name:'',
+    name:fname(kind==='video'?(blob.type.includes('mp4')?'mp4':'webm'):'jpg')};
+  try{await DB.put(item)}catch(e){toast('ເກັບລົງຄັງຮູບໃນແອບບໍ່ໄດ້ (ພື້ນທີ່ເຕັມ?) — ກົດດາວໂຫຼດ/ແບ່ງປັນ')}
+  setThumb(thumb);openItem(item);
+}
+function openItem(item){
+  cur=item;if(lastUrl)URL.revokeObjectURL(lastUrl);lastUrl=URL.createObjectURL(item.blob);
+  const v=item.kind==='video';$('vImg').classList.toggle('hide',v);$('vVid').classList.toggle('hide',!v);
+  if(v)$('vVid').src=lastUrl;else $('vImg').src=lastUrl;
+  $('vMeta').textContent=new Date(item.t).toLocaleString('en-GB')+(item.proj?' · '+item.proj:'');
   open_('viewer');
 }
+async function loadItems(){try{gItems=(await DB.all()).sort((a,b)=>b.t-a.t)}catch(e){gItems=[]}return gItems}
+async function renderGallery(){
+  const L=await loadItems();$('gCount').textContent=L.length?`(${L.length})`:'';setThumb(L[0]&&L[0].thumb);
+  $('grid').innerHTML=L.length?L.map((m,i)=>`<button data-i="${i}" style="background-image:url(${m.thumb})">${m.kind==='video'?'<span>▶ ວີດີໂອ</span>':''}</button>`).join('')
+    :'<div class="empty hint">ຍັງບໍ່ມີຮູບ. ຖ່າຍຮູບ ຫຼື ວີດີໂອ ແລ້ວຈະຂຶ້ນຢູ່ນີ້.</div>';
+}
+$('thumb').onclick=async()=>{await renderGallery();open_('gallery')};
+$('grid').onclick=e=>{const b=e.target.closest('button[data-i]');if(b)openItem(gItems[+b.dataset.i])};
+$('gPick').onclick=()=>$('file').click();
 function download(blob,name){const a=document.createElement('a'),u=URL.createObjectURL(blob);a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),5000)}
-$('vSave').onclick=()=>lastBlob&&download(lastBlob,lastBlob.fname);
+$('vSave').onclick=()=>cur&&download(cur.blob,cur.name);
 $('vShare').onclick=async()=>{
-  if(!lastBlob)return;const f=new File([lastBlob],lastBlob.fname,{type:lastBlob.type});
+  if(!cur)return;const f=new File([cur.blob],cur.name,{type:cur.blob.type});
   if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],title:'BTS Camera'})}catch(e){}}
-  else download(lastBlob,lastBlob.fname);
+  else download(cur.blob,cur.name);
 };
-$('thumb').onclick=()=>{if(lastUrl)open_('viewer')};
+$('vDel').onclick=async()=>{if(!cur)return;
+  if(!await ask(cur.kind==='video'?'ລຶບວີດີໂອນີ້ອອກຈາກຄັງຮູບໃນແອບບໍ?':'ລຶບຮູບນີ້ອອກຈາກຄັງຮູບໃນແອບບໍ?'))return;
+  try{await DB.del(cur.id)}catch(e){}cur=null;close_('viewer');await renderGallery();toast('ລຶບແລ້ວ')};
+loadItems().then(L=>setThumb(L[0]&&L[0].thumb));
 
 /* ---------- ຖ່າຍຮູບ ---------- */
 function compose(src,w,h){
   const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');
   x.drawImage(src,0,0,w,h);stamp(x,w,h);
-  c.toBlob(b=>showResult(b,'photo'),'image/jpeg',0.92);
+  const th=mkThumb(c);c.toBlob(b=>showResult(b,'photo',th),'image/jpeg',0.92);
 }
 $('pick').onclick=$('errPick').onclick=()=>$('file').click();
 $('file').onchange=e=>{
@@ -525,7 +568,7 @@ async function startRec(){
     cancelAnimationFrame(recRAF);clearInterval(recTimer);
     if(recAudio)recAudio.getTracks().forEach(t=>t.stop());recAudio=null;
     try{screen.orientation.unlock()}catch(e){}
-    const th=recCanvas.toDataURL('image/jpeg',0.6);
+    const th=mkThumb(recCanvas);
     const type=(mr.mimeType||mt||'video/webm').split(';')[0];
     rec=null;$('shutter').className='video';$('recInfo').classList.remove('show');$('modes').classList.remove('hide');
     showResult(new Blob(chunks,{type}),'video',th);
