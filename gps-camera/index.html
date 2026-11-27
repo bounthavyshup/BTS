@@ -129,6 +129,8 @@ input[type=text],input[type=number],select{width:100%;font:16px 'Noto Sans Lao',
     <select id="sMap"><option value="sat">ພາບດາວທຽມ (Esri)</option><option value="osm">ແຜນທີ່ຖະໜົນ (OSM)</option><option value="off">ບໍ່ສະແດງ</option></select>
     <label>ລະດັບຊູມແຜນທີ່</label>
     <select id="sZoom"><option>15</option><option>16</option><option>17</option><option>18</option></select>
+    <label>ສະພາບອາກາດ (ສະແດງເທິງຮູບ/ວີດີໂອ)</label>
+    <select id="sWx"><option value="on">ສະແດງ</option><option value="off">ບໍ່ສະແດງ</option></select>
     <label>ຄຸນນະພາບວີດີໂອ</label>
     <select id="sVq"><option value="720">720p (ໄຟລ໌ນ້ອຍ)</option><option value="1080">1080p</option></select>
     <div class="row"><button class="btn" id="saveSet">ບັນທຶກ</button></div>
@@ -208,10 +210,33 @@ const DAYS=['ວັນອາທິດ','ວັນຈັນ','ວັນອັງ�
 const LAOS={s:13.9,n:22.6,w:100.0,e:107.7};
 const LOGO_URI='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAABgCAMAAADVRocKAAAASFBMVEUAAADlymfXtlvu5W7hy2j+/gCwsGLUuWDUumfn0WjvsF//AAD6/PkA////f3/h4Jm/vz9/f39/fwoA/wC/fz9//wC0amq0tLQRbPgcAAAAGHRSTlMA8foXVQEDpl+fEQEBAQIIBAICAQQCAwWHiMpYAAAEvklEQVR42rWa25qcIAyAowEUhnrY3bbv/6YFFU0QFdHmYr/ZOeQngYQEBLiQTzfML9AYsQgaXN4bP/BMrJr0CNHUFROtBU4UZcu1SzQAvWlj5RtlgiDKMv1+8NjWXvsRYWL4rxWqN37sdV0f658Y6I29qX7sANqg/gLgzQDobs0FzqOvg1RX4q0w+ZP7BUjVZwAWR+Xp995h6rMAVSWmn17L4L0Tif/9NcYZkeEmAyYx/KZ1Sx6DJvdSCJ0kqCv3/3HuidTXjZgX4QaY/00wBHxdJQ+uP2hHpYzcANKgwiRDXKWehn29blq3vDtjp6VLLPDapep8hEUIgacBgS0XxzQyxEYE8Awzp0IqeDPfkeDbA/wXbmY6o6gYFt0pgM9aSEUVJ+9DQP7YhzDwwcv8179QRwCJR5KwQ75rgdy/0R5LGmDBiEOJCRgHMM1wDXxSAAPiLPOxxDdKUx/KMQBPMh9Kywxo3gYIMk+/h4SDngL8l8I8SNXX7wP0Vs58nRpQCnBOCokA+/T6eQjQiKECIgbQ5b/sbBkAGgG6iuPxiyyhli7eJhtAA3szS8/RpmCLgQaGLZXafAtoGgJqwjgBqAEkS/26Y4FMpKw5FiRsU9zYkdj6qy4BgP3Wm4+mMssQA8xzgCIpCl1GpB5ClgMLATLykSQeAuqhUoD7TGyh4H5p0lNcDlDEBGSVFvfQJUAdAJyPNAU0m4d4cVwKABIKggIiDz0BCL2IA/T16wC39re4BiRTML4FYOXQCujBvgaQi9BF1MTFzEsWbABpRkkF3gbsPnob0G+C6P78bfIB1sq0wFlBFPbkdorAcwuO5QgQNv3K6R/hAqAPRZxXLL4LbN2mfQU4q13OAX78S/VBAOI9QG1g2DeB7wHcAlq70jIAgqkvCKFK/j8ARzCAjwCYXqJrbVo1S5gWATTb0eLWLCxUI20KIOMeP1GfcsAuBtdUIVOAE2FbJtn0FdI2/7g2DQA5DKkm2SA7fEGyZ/Z5+8G5BSYqW+z9wuscQAsv59sfku56+DwH0LJI+KVGJiG3+D0F8OJ3LCrfV4AvT7quY2dGdltD+jdEDYihQyuzYNeARC1Ulw9wzt7qK7kd68YtlPuM9lCYDWBvqIQBSxPI2lg6C7cAYXXYz76N7Wgj3sLwBECPeLSS62k12XVwnYYCgPzG5HmL3KLZOQnLAYrMsEbaGLYJJ90H9PQMjB3sjbQ8auFPGeAv1a9ZrHTsSG26uroL8EeZyI7URp5AWlar/Ny2APnpzi7Y+akd3ncR1693ycRKtvujs+EWALl+lHKfZVkB4zpC2+QDOn6GmjwaNrzIa08akIQFojqbgEBgpXyDNyzQ6dPAaK9TjFAdnzruAFXG+KcbwHDIdXGseQrQbsEc7tc21fDcA4jOntwU2FRLlQKoI4CA79ObCLd82ycAAZeXRmp/1ZgPuL5qnH4XXZZmA3Tm5VF83ZsLyL3u9cmb3YfnAdzweYK+unJv11DLAfj78Ft3a6PTIMIjCZeA6aGBEeDuYw/9/FzCFUALVfZkhZmfrLgACFwewih59MRfGBvTtGmAdU2gv1PsfIElrS16AIVcSiZLUQgnGQ8ElzLp426z1ztpGW56Nw6mUf8Aub8/N77khysAAAAASUVORK5CYII=';
 const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
-const S=Object.assign({brand:'BTS Camera',place:'',near:'',note:'',map:'sat',zoom:17,coord:'proj',vq:'720'},store.get('btscam',{}));
+const S=Object.assign({brand:'BTS Camera',place:'',near:'',note:'',map:'sat',zoom:17,coord:'proj',vq:'720',wx:'on'},store.get('btscam',{}));
 const G={lat:null,lng:null,acc:null,place:'',near:'',geoAt:null,mapAt:null,proj:null};
 let myProjects=store.get('btscam_projects',[]),sharedProjects=[];
 let geoCache=store.get('btscam_geo',null);
+/* ---------- ສະພາບອາກາດ (Open-Meteo, ບໍ່ຕ້ອງໃຊ້ key) ---------- */
+let WX=store.get('btscam_wx',null);
+const WMO=[[[0],'ຟ້າແຈ້ງ','☀️','🌙'],[[1],'ແຈ້ງເປັນສ່ວນໃຫຍ່','🌤️','🌙'],[[2],'ມີເມກບາງສ່ວນ','⛅','☁️'],[[3],'ມີເມກຫຼາຍ','☁️','☁️'],
+  [[45,48],'ມີໝອກ','🌫️','🌫️'],[[51,53,55,56,57],'ຝົນຕົກປອຍໆ','🌦️','🌧️'],[[61,66,80],'ຝົນຕົກເລັກນ້ອຍ','🌧️','🌧️'],
+  [[63,81],'ຝົນຕົກປານກາງ','🌧️','🌧️'],[[65,67,82],'ຝົນຕົກໜັກ','🌧️','🌧️'],[[71,73,75,77,85,86],'ຫິມະ','❄️','❄️'],
+  [[95],'ພາຍຸຟ້າຮ້ອງ','⛈️','⛈️'],[[96,99],'ພາຍຸຟ້າຮ້ອງ ແລະ ໝາກເຫັບ','⛈️','⛈️']];
+async function getWeather(force){
+  if(S.wx==='off'||G.lat==null||!navigator.onLine||getWeather.busy)return;
+  if(!force&&WX&&Date.now()-WX.t<10*60e3&&dist(WX.lat,WX.lng,G.lat,G.lng)<2000)return;
+  getWeather.busy=1;
+  try{
+    const u=`https://api.open-meteo.com/v1/forecast?latitude=${G.lat.toFixed(4)}&longitude=${G.lng.toFixed(4)}&current=temperature_2m,relative_humidity_2m,weather_code,wind_speed_10m,is_day&wind_speed_unit=kmh&timezone=auto`;
+    const c=(await (await fetch(u)).json()).current;
+    if(c&&isFinite(c.temperature_2m)){WX={t:Date.now(),lat:G.lat,lng:G.lng,temp:c.temperature_2m,hum:c.relative_humidity_2m,code:c.weather_code,wind:c.wind_speed_10m,day:c.is_day};store.set('btscam_wx',WX)}
+  }catch(e){}finally{getWeather.busy=0}
+}
+function wxText(){
+  if(S.wx==='off'||!WX||Date.now()-WX.t>6*3600e3)return '';
+  if(G.lat!=null&&dist(WX.lat,WX.lng,G.lat,G.lng)>20000)return '';
+  const w=WMO.find(r=>r[0].includes(+WX.code))||[[],'—','🌡️','🌡️'];
+  return `${WX.day?w[2]:w[3]} ${w[1]} ${Math.round(WX.temp)}°C · ຄວາມຊຸ່ມ ${Math.round(WX.hum)}% · ລົມ ${Math.round(WX.wind)} ກມ/ຊມ`;
+}
+setInterval(()=>getWeather(),5*60e3);
 const LOGO=new Image();LOGO.onload=()=>drawOverlay();LOGO.src=LOGO_URI;
 let mapCanvas=null,facing='environment',stream=null,lastUrl=null,cur=null,gItems=[],mode='photo';
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -387,10 +412,11 @@ if('geolocation' in navigator){
     if(geoCache&&!G.place&&dist(geoCache.lat,geoCache.lng,G.lat,G.lng)<3000){G.place=geoCache.place;G.near=geoCache.near}
     if(!G.geoAt||dist(G.geoAt[0],G.geoAt[1],G.lat,G.lng)>80)reverseGeo();
     if(!G.mapAt||dist(G.mapAt[0],G.mapAt[1],G.lat,G.lng)>15){G.mapAt=[G.lat,G.lng];buildMap()}
+    getWeather();
   },e=>setStatus('ບໍ່ໄດ້ຮັບ GPS: '+(e.code===1?'ບໍ່ອະນຸຍາດ':'ສັນຍານອ່ອນ'),'err'),
   {enableHighAccuracy:true,maximumAge:3000,timeout:20000});
 }else setStatus('ເຄື່ອງນີ້ບໍ່ຮອງຮັບ GPS','err');
-addEventListener('online',()=>{G.geoAt=null;updateStatus()});addEventListener('offline',updateStatus);
+addEventListener('online',()=>{G.geoAt=null;updateStatus();getWeather(true)});addEventListener('offline',updateStatus);
 
 /* ---------- ຊື່ສະຖານທີ່ (OpenStreetMap Nominatim) ---------- */
 async function reverseGeo(){
@@ -430,7 +456,8 @@ function stamp(x,W,H){
   if(G.lat==null)ll='ກຳລັງຮັບສັນຍານ GPS…';
   else if(P&&S.coord==='proj')ll=`Lat ${P.lat.toFixed(6)}  Long ${P.lng.toFixed(6)}  (ຈຸດໂຄງການ)`;
   else ll=`Lat ${G.lat.toFixed(6)}  Long ${G.lng.toFixed(6)}  ±${G.acc} ມ`;
-  const lines=3+(near?1:0)+(S.note?1:0)+(P?1:0);
+  const wx=wxText();
+  const lines=3+(near?1:0)+(S.note?1:0)+(P?1:0)+(wx?1:0);
   const boxH=(96+lines*50)*k,mapS=S.map==='off'?0:Math.min(boxH,W*0.32);
   const by=H-m-boxH,bx=m+(mapS?mapS+m*0.6:0),bw=W-bx-m;
   if(mapS){
@@ -465,6 +492,7 @@ function stamp(x,W,H){
   x.fillStyle='#e6e6e6';x.fillText(a,tx,y);let cx2=tx+x.measureText(a).width;
   x.font=`700 ${fs*1.1}px 'Noto Sans Lao',sans-serif`;x.fillStyle='#fff';x.fillText(b,cx2,y);cx2+=x.measureText(b).width;
   x.font=`400 ${fs*0.85}px 'Noto Sans Lao',sans-serif`;x.fillStyle='#cfcfcf';x.fillText(c,cx2,y);
+  if(wx){y+=48*k;fit(x,wx,maxW*0.93,29*k,600);x.fillStyle='#9fd8ff';x.fillText(wx,tx,y)}
   if(S.note){y+=48*k;fit(x,S.note,maxW,28*k,600);x.fillStyle='#ffd166';x.fillText(S.note,tx,y)}
 }
 
@@ -589,14 +617,14 @@ $('shutter').onclick=()=>{
 };
 
 /* ---------- ຕັ້ງຄ່າ ---------- */
-const SF={sBrand:'brand',sPlace:'place',sNear:'near',sNote:'note',sCoord:'coord',sMap:'map',sZoom:'zoom',sVq:'vq'};
+const SF={sBrand:'brand',sPlace:'place',sNear:'near',sNote:'note',sCoord:'coord',sMap:'map',sZoom:'zoom',sVq:'vq',sWx:'wx'};
 $('openSet').onclick=()=>{for(const id in SF)$(id).value=S[SF[id]];open_('sheet')};
 $('saveSet').onclick=()=>{
   const old=S.map+S.zoom;
   for(const id in SF)S[SF[id]]=$(id).value.trim();
   S.brand=S.brand||'BTS Camera';S.zoom=+S.zoom;store.set('btscam',S);
   if(old!==S.map+S.zoom)buildMap();
-  close_('sheet');drawOverlay();
+  getWeather(true);close_('sheet');drawOverlay();
 };
 
 /* ---------- PWA ---------- */
