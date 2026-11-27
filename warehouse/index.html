@@ -30,6 +30,14 @@
     background:#fff;color:#1d2733;border-radius:14px;padding:10px 12px;box-shadow:0 8px 28px rgba(0,0,0,.25);font-size:14px}
   #inst img{width:40px;height:40px;border-radius:10px}
   #inst .x{margin-left:auto;background:none;border:0;font-size:20px;color:#6b7785;cursor:pointer}
+  #scan{position:fixed;inset:0;z-index:20;background:#000;display:none;flex-direction:column}
+  #scan.on{display:flex}
+  #scanbar{display:flex;align-items:center;gap:10px;padding:calc(10px + env(safe-area-inset-top)) 14px 10px;color:#fff;background:#0d5c33;font-size:16px;font-weight:700}
+  #scanbar .btn{margin-left:auto;padding:8px 16px}
+  #sreader{flex:1;width:100%;overflow:hidden;display:flex;align-items:center;justify-content:center}
+  #sreader video{width:100%!important;height:auto!important;max-height:100%;object-fit:cover}
+  #sinfo{color:#fff;text-align:center;padding:12px 14px calc(14px + env(safe-area-inset-bottom));font-size:15px;min-height:24px;background:#0d5c33}
+  #sinfo.ok{background:#16a34a}
 </style>
 </head>
 <body>
@@ -42,6 +50,7 @@
 </div>
 <iframe id="app" title="BTS Warehouse" allow="camera *; microphone *; geolocation *; clipboard-read *; clipboard-write *; fullscreen *" allowfullscreen></iframe>
 <div id="inst"><img src="icon-192.png" alt=""><span id="insttxt"></span><button class="btn" id="instbtn" style="padding:8px 14px">ຕິດຕັ້ງ</button><button class="x" onclick="hideInst()">✕</button></div>
+<div id="scan"><div id="scanbar">📷 ສະແກນ Barcode / QR<button class="btn" onclick="scanClose(true)">ປິດ ✕</button></div><div id="sreader"></div><div id="sinfo">ເລັງກ້ອງໃສ່ barcode</div></div>
 <script>
 /* ລິ້ງ Web App ຂອງລະບົບສາງ (Google Apps Script) — ຖ້າ Deploy ໃໝ່ເປັນລິ້ງອື່ນ ໃຫ້ປ່ຽນແຖວນີ້ແຖວດຽວ */
 var GAS_URL = 'https://script.google.com/macros/s/AKfycbwfLiY18hoInewDtvyEaKLppoarg_EMZFroAWuccAyraGQ2URtbX5xzps1hYJbDxKoezQ/exec';
@@ -81,6 +90,44 @@ if (ios && !standalone && !hiddenRecently()) setTimeout(function () {
   instTxt.innerHTML = 'ຕິດຕັ້ງເປັນແອບ: ກົດ <b>ແບ່ງປັນ ⬆️</b> ລຸ່ມຈໍ Safari → <b>ເພີ່ມໃສ່ໜ້າຈໍຫຼັກ</b> (Add to Home Screen)';
   instBtn.style.display = 'none'; inst.style.display = 'flex';
 }, 2500);
+/* ສະແກນ barcode: ລະບົບສາງ (ໃນ iframe) ຂໍໃຫ້ແອບເປີດກ້ອງແທນ — ກ້ອງເປີດໄດ້ທັນທີ ບໍ່ຕິດສິດກ້ອງຂອງ iframe */
+var SCAN_SRC = null, QR = null, QRlib = null, lastT = '', lastAt = 0, scanEl = document.getElementById('scan'), sinfo = document.getElementById('sinfo');
+function okOrigin(o) { return /^https:\/\/([\w-]+\.)*googleusercontent\.com$/.test(o) || o === 'https://script.google.com'; }
+function loadLib() {
+  if (QRlib) return QRlib;
+  return QRlib = new Promise(function (res, rej) { var s = document.createElement('script'); s.src = 'https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js'; s.onload = res; s.onerror = function () { QRlib = null; rej(new Error('ໂຫຼດຕົວສະແກນບໍ່ໄດ້ — ກວດອິນເຕີເນັດ')); }; document.head.appendChild(s); });
+}
+function send(m) { if (SCAN_SRC) try { SCAN_SRC.postMessage(m, '*'); } catch (e) {} }
+function info(t, ok) { sinfo.textContent = t; sinfo.className = ok ? 'ok' : ''; }
+function buzz() { try { if (navigator.vibrate) navigator.vibrate(60); var c = new (window.AudioContext || window.webkitAudioContext)(), o = c.createOscillator(); o.frequency.value = 1200; o.connect(c.destination); o.start(); setTimeout(function () { o.stop(); c.close(); }, 90); } catch (e) {} }
+async function scanOpen() {
+  scanEl.classList.add('on'); info('ກຳລັງເປີດກ້ອງ...');
+  if (QR) return;
+  try {
+    await loadLib();
+    QR = new Html5Qrcode('sreader', { verbose: false, experimentalFeatures: { useBarCodeDetectorIfSupported: true } });
+    await QR.start({ facingMode: 'environment' }, { fps: 12, qrbox: function (w, h) { return { width: Math.min(w * 0.85, 380), height: Math.min(h * 0.45, 200) }; } },
+      function (t) { var n = Date.now(); if (t === lastT && n - lastAt < 1500) return; lastT = t; lastAt = n; buzz(); info('📦 ' + t, true); send({ bts: 'scan', text: t }); }, function () {});
+    info('ເລັງກ້ອງໃສ່ barcode (ສະແກນຕໍ່ເນື່ອງໄດ້)');
+  } catch (e) {
+    QR = null;
+    info('⚠️ ເປີດກ້ອງບໍ່ໄດ້: ' + (e && e.message || e) + ' — ກວດວ່າອະນຸຍາດກ້ອງໃຫ້ແອບ BTS ສາງ ແລ້ວ');
+  }
+}
+async function scanClose(tell) {
+  scanEl.classList.remove('on');
+  if (QR) { try { if (QR.isScanning) await QR.stop(); QR.clear(); } catch (e) {} QR = null; }
+  if (tell) send({ bts: 'scanClosed' });
+}
+window.addEventListener('message', function (e) {
+  if (!okOrigin(e.origin) || !e.data || typeof e.data !== 'object') return;
+  var d = e.data;
+  if (d.bts === 'ping') { SCAN_SRC = e.source; e.source.postMessage({ bts: 'pong' }, e.origin); }
+  else if (d.bts === 'scanOpen') { SCAN_SRC = e.source; scanOpen(); }
+  else if (d.bts === 'scanClose') scanClose(false);
+  else if (d.bts === 'scanInfo' && d.text) info(String(d.text), true);
+});
+window.addEventListener('popstate', function () { if (scanEl.classList.contains('on')) scanClose(true); });
 </script>
 </body>
 </html>
