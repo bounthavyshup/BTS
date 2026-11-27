@@ -69,6 +69,15 @@ input[type=text],input[type=number],select{width:100%;font:16px 'Noto Sans Lao',
 #dlg.show{display:flex}
 #toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 170px);transform:translateX(-50%);background:#222e;padding:10px 16px;border-radius:12px;font-size:14px;z-index:30;opacity:0;transition:opacity .3s;pointer-events:none;max-width:90vw;text-align:center}
 #toast.show{opacity:1}
+@media (orientation:landscape) and (max-height:600px){
+#bar{left:auto;top:0;right:0;bottom:0;width:calc(env(safe-area-inset-right) + 116px);padding:10px calc(env(safe-area-inset-right) + 10px) 10px 10px;display:flex;flex-direction:column;justify-content:center}
+#modes{flex-direction:column;align-items:center;margin:0 0 16px}
+#controls{flex-direction:column-reverse;gap:20px}
+#top{right:calc(env(safe-area-inset-right) + 116px);padding-top:10px}
+#recInfo{top:62px;left:calc(50% - 58px)}
+#toast{bottom:24px;left:calc(50% - 58px)}
+#viewer img,#viewer video{max-height:62vh}
+}
 </style>
 </head>
 <body>
@@ -445,11 +454,14 @@ function stamp(x,W,H){
 
 /* ---------- Preview ---------- */
 function drawOverlay(){
-  const r=ov.getBoundingClientRect(),d=devicePixelRatio||1,barH=$('bar').offsetHeight;
+  const r=ov.getBoundingClientRect(),d=devicePixelRatio||1,b=$('bar').getBoundingClientRect();
   ov.width=r.width*d;ov.height=r.height*d;const x=ov.getContext('2d');
-  x.scale(d,d);x.clearRect(0,0,r.width,r.height);stamp(x,r.width,r.height-barH);
+  x.scale(d,d);x.clearRect(0,0,r.width,r.height);
+  // ແນວນອນ: ແຖບປຸ່ມຢູ່ຂ້າງຂວາ, ແນວຕັ້ງ: ຢູ່ລຸ່ມ
+  if(b.left>r.width/2)stamp(x,r.width-b.width,r.height);else stamp(x,r.width,r.height-b.height);
 }
 setInterval(drawOverlay,1000);addEventListener('resize',drawOverlay);
+addEventListener('orientationchange',()=>setTimeout(drawOverlay,300));
 
 /* ---------- ຜົນລັບ (ຮູບ / ວີດີໂອ) ---------- */
 function fname(ext){const d=new Date(),p2=n=>String(n).padStart(2,'0');
@@ -496,7 +508,12 @@ async function startRec(){
   const vw=video.videoWidth,vh=video.videoHeight,sc=Math.min(1,(+S.vq===1080?1920:1280)/Math.max(vw,vh));
   recCanvas=document.createElement('canvas');recCanvas.width=Math.round(vw*sc/2)*2;recCanvas.height=Math.round(vh*sc/2)*2;
   const x=recCanvas.getContext('2d'),W=recCanvas.width,H=recCanvas.height;
-  const draw=()=>{x.drawImage(video,0,0,W,H);stamp(x,W,H);recRAF=requestAnimationFrame(draw)};draw();
+  // ຖ້າໝຸນໂທລະສັບລະຫວ່າງອັດ: ຮັກສາອັດຕາສ່ວນ ບໍ່ໃຫ້ພາບຍືດ
+  const draw=()=>{const a=video.videoWidth,c=video.videoHeight;
+    if(a&&Math.abs(a/c-W/H)<0.02)x.drawImage(video,0,0,W,H);
+    else if(a){x.fillStyle='#000';x.fillRect(0,0,W,H);const s=Math.min(W/a,H/c);x.drawImage(video,(W-a*s)/2,(H-c*s)/2,a*s,c*s)}
+    stamp(x,W,H);recRAF=requestAnimationFrame(draw)};draw();
+  try{await screen.orientation.lock(screen.orientation.type)}catch(e){}
   const cs=recCanvas.captureStream(30);
   try{recAudio=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true}});recAudio.getAudioTracks().forEach(t=>cs.addTrack(t))}
   catch(e){recAudio=null;toast('ບໍ່ມີສຽງ: ບໍ່ໄດ້ອະນຸຍາດໄມໂຄຣໂຟນ')}
@@ -507,6 +524,7 @@ async function startRec(){
   mr.onstop=()=>{
     cancelAnimationFrame(recRAF);clearInterval(recTimer);
     if(recAudio)recAudio.getTracks().forEach(t=>t.stop());recAudio=null;
+    try{screen.orientation.unlock()}catch(e){}
     const th=recCanvas.toDataURL('image/jpeg',0.6);
     const type=(mr.mimeType||mt||'video/webm').split(';')[0];
     rec=null;$('shutter').className='video';$('recInfo').classList.remove('show');$('modes').classList.remove('hide');
