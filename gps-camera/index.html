@@ -48,7 +48,9 @@ input[type=text],input[type=number],select{width:100%;font:16px 'Noto Sans Lao',
 .x{flex:none;width:40px;height:40px;border:0;border-radius:50%;background:#3a3a3c;color:#fff;font-size:18px}
 #viewer img,#viewer video{display:block;max-width:100%;max-height:70vh;margin:0 auto 14px;border-radius:12px;background:#111}
 #flash{position:fixed;inset:0;background:#fff;opacity:0;pointer-events:none;transition:opacity .25s}
-#err{position:absolute;inset:0;display:none;align-items:center;justify-content:center;text-align:center;padding:30px;font-size:16px;line-height:1.7}
+#err{position:absolute;left:0;right:0;top:calc(env(safe-area-inset-top) + 66px);display:none;justify-content:center;padding:16px;font-size:15px;line-height:1.6;z-index:2}
+#err>div{background:#1c1c1eee;border-radius:16px;padding:16px;max-width:460px;width:100%}
+#errMsg{white-space:pre-line}
 #err.show{display:flex}
 .hide{display:none!important}
 .plist{list-style:none}
@@ -89,7 +91,7 @@ input[type=text],input[type=number],select{width:100%;font:16px 'Noto Sans Lao',
 <div id="stage">
   <video id="video" playsinline autoplay muted></video>
   <canvas id="overlay"></canvas>
-  <div id="err"><div>ເປີດກ້ອງບໍ່ໄດ້<br>ກະລຸນາອະນຸຍາດກ້ອງ ແລະ ເປີດຜ່ານ https<br><br><button class="btn" id="errPick">ເລືອກຮູບ / ຖ່າຍດ້ວຍກ້ອງໂທລະສັບ</button></div></div>
+  <div id="err"><div><div id="errMsg">ເປີດກ້ອງບໍ່ໄດ້</div><div class="row"><button class="btn gold" id="errRetry">ເປີດກ້ອງອີກຄັ້ງ</button><button class="btn gray" id="errPick">ເລືອກຮູບຈາກໂທລະສັບ</button></div></div></div>
   <div id="top">
     <button class="ibtn" id="flip" title="ປີ້ນກ້ອງ">⟲</button>
     <span id="status" class="wait">ກຳລັງຊອກຫາ GPS…</span>
@@ -249,12 +251,31 @@ function ask(msg){return new Promise(res=>{$('dlgMsg').textContent=msg;open_('dl
 
 /* ---------- ກ້ອງ ---------- */
 async function startCam(){
-  try{
-    if(stream)stream.getTracks().forEach(t=>t.stop());
-    stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:facing,width:{ideal:1920},height:{ideal:1080}},audio:false});
-    video.srcObject=stream;$('err').classList.remove('show');
-  }catch(e){$('err').classList.add('show')}
+  if(stream)stream.getTracks().forEach(t=>t.stop());
+  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)return camErr({name:'NoAPI'});
+  // ລອງຫຼາຍແບບ: ບາງເຄື່ອງບໍ່ຮັບຄວາມລະອຽດສູງ
+  const tries=[{video:{facingMode:{ideal:facing},width:{ideal:1920},height:{ideal:1080}},audio:false},{video:{facingMode:{ideal:facing}},audio:false},{video:true,audio:false}];
+  let last=null;
+  for(const c of tries){
+    try{stream=await navigator.mediaDevices.getUserMedia(c);video.srcObject=stream;try{await video.play()}catch(e){}
+      $('err').classList.remove('show');return}
+    catch(e){last=e;if(e.name==='NotAllowedError'||e.name==='SecurityError')break}
+  }
+  camErr(last||{});
 }
+async function camErr(e){
+  let st='';try{st=(await navigator.permissions.query({name:'camera'})).state}catch(_){}
+  const n=e.name||'';let m;
+  if(n==='NotAllowedError'||n==='SecurityError'||st==='denied')
+    m='ກ້ອງຖືກບລັອກໄວ້ ສຳລັບເວັບນີ້.\n1) ກົດ 🔒 ຂ້າງທີ່ຢູ່ເວັບ → ສິດອະນຸຍາດ (Permissions) → ກ້ອງ → ອະນຸຍາດ.\n2) ຖ້າຍັງບໍ່ໄດ້: ການຕັ້ງຄ່າໂທລະສັບ → ແອັບ → Samsung Internet ຫຼື Chrome → ສິດອະນຸຍາດ → ກ້ອງ → ອະນຸຍາດ.\nແລ້ວກົດ "ເປີດກ້ອງອີກຄັ້ງ".';
+  else if(n==='NotReadableError'||n==='AbortError'||n==='TrackStartError')
+    m='ກ້ອງກຳລັງຖືກໃຊ້ຢູ່ໂດຍແອັບອື່ນ (ເຊັ່ນ ກ້ອງ, WhatsApp, ວີດີໂອຄອນ).\nປິດແອັບນັ້ນ ແລ້ວກົດ "ເປີດກ້ອງອີກຄັ້ງ".';
+  else if(n==='NotFoundError'||n==='OverconstrainedError')m='ບໍ່ພົບກ້ອງໃນເຄື່ອງນີ້.';
+  else if(n==='NoAPI')m='ບຣາວເຊີນີ້ບໍ່ຮອງຮັບກ້ອງ. ລອງເປີດດ້ວຍ Chrome.';
+  else m='ເປີດກ້ອງບໍ່ໄດ້. ກົດ "ເປີດກ້ອງອີກຄັ້ງ".';
+  $('errMsg').textContent=m+(n?`\n(${n})`:'');$('err').classList.add('show');
+}
+$('errRetry').onclick=()=>startCam();
 $('flip').onclick=()=>{if(rec)return;facing=facing==='environment'?'user':'environment';startCam()};
 
 /* ---------- ແຜນທີ່ (Web Mercator) ---------- */
@@ -428,6 +449,7 @@ async function reverseGeo(){
     const d=a.county||a.city_district||a.district||a.town||a.suburb||'',pv=a.state||a.province||a.city||'';
     G.place=[d,pv].filter(Boolean).filter((v,i,arr)=>arr.indexOf(v)===i).join(', ');
     G.near=j.name||a.amenity||a.building||a.road||a.village||a.hamlet||'';
+    if(/^[\d\s.,\/-]*$/.test(G.near))G.near=a.road&&!/^[\d\s.,\/-]*$/.test(a.road)?a.road:(a.village||a.hamlet||a.suburb||'');
     G.geoAt=[lat,lng];geoCache={lat,lng,place:G.place,near:G.near};store.set('btscam_geo',geoCache);
   }catch(e){}
 }
