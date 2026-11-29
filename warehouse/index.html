@@ -152,6 +152,7 @@ window.addEventListener('message', function (e) {
   else if (d.bts === 'scanOpen') { SCAN_SRC = e.source; scanOpen(); }
   else if (d.bts === 'scanClose') scanClose(false);
   else if (d.bts === 'scanInfo' && d.text) info(String(d.text), true);
+  else if (d.bts === 'reload') location.reload();   // ລະບົບສາງມີລຸ້ນໃໝ່ → ໂຫຼດແອບໃໝ່ເອງ
 });
 window.addEventListener('popstate', function () { if (scanEl.classList.contains('on')) scanClose(true); });
 </script>
