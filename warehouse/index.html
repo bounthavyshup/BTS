@@ -100,23 +100,49 @@ function loadLib() {
 function send(m) { if (SCAN_SRC) try { SCAN_SRC.postMessage(m, '*'); } catch (e) {} }
 function info(t, ok) { sinfo.textContent = t; sinfo.className = ok ? 'ok' : ''; }
 function buzz() { try { if (navigator.vibrate) navigator.vibrate(60); var c = new (window.AudioContext || window.webkitAudioContext)(), o = c.createOscillator(); o.frequency.value = 1200; o.connect(c.destination); o.start(); setTimeout(function () { o.stop(); c.close(); }, 90); } catch (e) {} }
+var closing = null, opening = false, rid = 0;
+function freshReader() {   // ສ້າງກ່ອງວິດີໂອໃໝ່ທຸກເທື່ອ — ກັນຈໍດຳເມື່ອເປີດກ້ອງຄັ້ງທີ 2
+  var box = document.getElementById('sreader'); box.innerHTML = '';
+  var d = document.createElement('div'); d.id = 'sr' + (++rid); d.style.width = '100%'; box.appendChild(d); return d.id;
+}
+function killTracks() { document.querySelectorAll('#sreader video').forEach(function (v) { try { (v.srcObject && v.srcObject.getTracks() || []).forEach(function (t) { t.stop(); }); v.srcObject = null; } catch (e) {} }); }
+function onCode(t) { var n = Date.now(); if (t === lastT && n - lastAt < 1500) return; lastT = t; lastAt = n; buzz(); info('📦 ' + t, true); send({ bts: 'scan', text: t }); }
+async function startCam(tries) {
+  QR = new Html5Qrcode(freshReader(), { verbose: false, experimentalFeatures: { useBarCodeDetectorIfSupported: true } });
+  await QR.start({ facingMode: 'environment' }, { fps: 12, qrbox: function (w, h) { return { width: Math.min(w * 0.85, 380), height: Math.min(h * 0.45, 200) }; } }, onCode, function () {});
+  // ກວດວ່າມີພາບແທ້ ຖ້າຈໍດຳ (ບໍ່ມີພາບ) ໃຫ້ປິດແລ້ວເປີດໃໝ່ອັດຕະໂນມັດ
+  await new Promise(function (r) { setTimeout(r, 1800); });
+  var v = document.querySelector('#sreader video');
+  if (scanEl.classList.contains('on') && tries > 0 && (!v || !v.videoWidth || v.readyState < 2 || v.paused)) {
+    if (v && v.paused) { try { await v.play(); } catch (e) {} if (v.videoWidth && v.readyState >= 2) return; }
+    await stopCam(); await new Promise(function (r) { setTimeout(r, 400); });
+    return startCam(tries - 1);
+  }
+}
+async function stopCam() {
+  var q = QR; QR = null;
+  if (q) { try { if (q.isScanning) await q.stop(); } catch (e) {} try { q.clear(); } catch (e) {} }
+  killTracks(); document.getElementById('sreader').innerHTML = '';
+}
 async function scanOpen() {
   scanEl.classList.add('on'); info('ກຳລັງເປີດກ້ອງ...');
-  if (QR) return;
+  if (opening || QR) return;
+  opening = true;
   try {
+    if (closing) await closing;
+    await new Promise(function (r) { setTimeout(r, 250); });   // ໃຫ້ກ້ອງເກົ່າປ່ອຍກ່ອນ
     await loadLib();
-    QR = new Html5Qrcode('sreader', { verbose: false, experimentalFeatures: { useBarCodeDetectorIfSupported: true } });
-    await QR.start({ facingMode: 'environment' }, { fps: 12, qrbox: function (w, h) { return { width: Math.min(w * 0.85, 380), height: Math.min(h * 0.45, 200) }; } },
-      function (t) { var n = Date.now(); if (t === lastT && n - lastAt < 1500) return; lastT = t; lastAt = n; buzz(); info('📦 ' + t, true); send({ bts: 'scan', text: t }); }, function () {});
+    await startCam(2);
     info('ເລັງກ້ອງໃສ່ barcode (ສະແກນຕໍ່ເນື່ອງໄດ້)');
   } catch (e) {
-    QR = null;
-    info('⚠️ ເປີດກ້ອງບໍ່ໄດ້: ' + (e && e.message || e) + ' — ກວດວ່າອະນຸຍາດກ້ອງໃຫ້ແອບ BTS ສາງ ແລ້ວ');
-  }
+    await stopCam();
+    info('⚠️ ເປີດກ້ອງບໍ່ໄດ້: ' + (e && e.message || e) + ' — ກົດປິດ ແລ້ວລອງໃໝ່');
+  } finally { opening = false; }
+  if (!scanEl.classList.contains('on')) await stopCam();   // ຖືກປິດລະຫວ່າງເປີດ
 }
 async function scanClose(tell) {
   scanEl.classList.remove('on');
-  if (QR) { try { if (QR.isScanning) await QR.stop(); QR.clear(); } catch (e) {} QR = null; }
+  if (!opening) closing = stopCam().then(function () { closing = null; });
   if (tell) send({ bts: 'scanClosed' });
 }
 window.addEventListener('message', function (e) {

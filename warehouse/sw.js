@@ -1,5 +1,5 @@
 /* BTS ສາງ — service worker: ເກັບໜ້າແອບ + ໄອຄອນ ໄວ້ໃນເຄື່ອງ ເພື່ອເປີດໄວ ແລະ ສະແດງໜ້າແຈ້ງເຕືອນຕອນບໍ່ມີເນັດ */
-const CACHE = 'bts-wh-v2';
+const CACHE = 'bts-wh-v3';
 const SHELL = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon-maskable-512.png', './apple-touch-icon.png', './favicon-32.png'];
 
 self.addEventListener('install', e => {
