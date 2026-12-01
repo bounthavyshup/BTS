@@ -77,10 +77,14 @@ window.addEventListener('beforeinstallprompt', function (e) {
 instBtn.onclick = function () { if (!deferred) return; deferred.prompt(); deferred.userChoice.then(function () { deferred = null; inst.style.display = 'none'; }); };
 window.addEventListener('appinstalled', function () { inst.style.display = 'none'; });
 var ios = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-if (ios && !standalone && !hiddenRecently()) setTimeout(function () {
-  instTxt.innerHTML = 'ຕິດຕັ້ງເປັນແອບ: ກົດ <b>ແບ່ງປັນ ⬆️</b> ລຸ່ມຈໍ Safari → <b>ເພີ່ມໃສ່ໜ້າຈໍຫຼັກ</b> (Add to Home Screen)';
+var android = /android/i.test(navigator.userAgent);
+if (!standalone && !hiddenRecently()) setTimeout(function () {
+  if (deferred || inst.style.display === 'flex') return;   // ມີປຸ່ມຕິດຕັ້ງແລ້ວ
+  if (ios) instTxt.innerHTML = 'ຕິດຕັ້ງເປັນແອບ: ກົດ <b>ແບ່ງປັນ ⬆️</b> ລຸ່ມຈໍ Safari → <b>ເພີ່ມໃສ່ໜ້າຈໍຫຼັກ</b> (Add to Home Screen)';
+  else if (android) instTxt.innerHTML = 'ຕິດຕັ້ງເປັນແອບ: ກົດ <b>⋮</b> ມຸມຂວາເທິງ Chrome → <b>ຕິດຕັ້ງແອບ</b> ຫຼື <b>ເພີ່ມໃສ່ໜ້າຈໍຫຼັກ</b>';
+  else instTxt.innerHTML = 'ຕິດຕັ້ງເປັນແອບ: ກົດໄອຄອນ <b>ຕິດຕັ້ງ ⊕</b> ທ້າຍແຖບທີ່ຢູ່ຂອງ Chrome / Edge';
   instBtn.style.display = 'none'; inst.style.display = 'flex';
-}, 2500);
+}, 3000);
 
 /* ຂໍ້ຄວາມຈາກລະບົບ (ໃນ iframe): ລະບົບມີລຸ້ນໃໝ່ → ໂຫຼດແອບໃໝ່ */
 function okOrigin(o) { return /^https:\/\/([\w-]+\.)*googleusercontent\.com$/.test(o) || o === 'https://script.google.com'; }
