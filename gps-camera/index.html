@@ -269,8 +269,11 @@ const inApp=/\bwv\b|FBAN|FBAV|FB_IAB|Instagram|Line\/|MicroMessenger|Zalo|WhatsA
 const isSam=/SamsungBrowser/i.test(UA);
 const isChrome=isAnd&&/Chrome\/\d/.test(UA)&&!inApp&&!isSam&&!/EdgA|OPR|Opera|Miui|XiaoMi|HeyTap|UCBrowser|VivoBrowser|HuaweiBrowser|YaBrowser|Firefox|Brave/i.test(UA);
 const isStandalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+// ເປີດຈາກແອັບ APK (TWA)?
+const isTWA=(()=>{try{if(document.referrer.startsWith('android-app://la.bts.camera'))sessionStorage.setItem('twa','1');return sessionStorage.getItem('twa')==='1'}catch(e){return document.referrer.startsWith('android-app://')}})();
 const P={cam:'',geo:''};
 function helpSteps(w){
+  if(isTWA)return `ແອັບ BTS Camera (Android):\n1) ເປີດ "ທີ່ຕັ້ງ / Location" ຂອງໂທລະສັບ (ດຶງແຖບດ້ານເທິງຂອງຈໍລົງ).\n2) ການຕັ້ງຄ່າໂທລະສັບ → ແອັບ → BTS Camera → ສິດອະນຸຍາດ → ${w} → ອະນຸຍາດ (ຂະນະໃຊ້ແອັບ).\n3) ກ້ອງ: ການຕັ້ງຄ່າ → ແອັບ → Chrome → ສິດອະນຸຍາດ → ກ້ອງ → ອະນຸຍາດ.`;
   if(inApp)return `ທ່ານເປີດຢູ່ໃນ WhatsApp / Facebook ຫຼື ແອັບອື່ນ ເຊິ່ງບໍ່ອະນຸຍາດ${w}.\nກົດປຸ່ມ "ເປີດໃນ ${isIOS?'Safari':'Chrome'}" ດ້ານລຸ່ມ.`;
   if(isIOS)return `iPhone:\n1) ກົດ "aA" (ຫຼື ⚙) ຢູ່ແຖບທີ່ຢູ່ເວັບ → ການຕັ້ງຄ່າເວັບໄຊ → ${w} → ອະນຸຍາດ.\n2) ຫຼື ການຕັ້ງຄ່າ iPhone → Safari → ${w} → ອະນຸຍາດ.\n3) ສະຖານທີ່: ການຕັ້ງຄ່າ → ຄວາມເປັນສ່ວນຕົວ → ບໍລິການສະຖານທີ່ → ເປີດ.`;
   if(isSam)return `Samsung Internet:\n1) ☰ → ການຕັ້ງຄ່າ → ເວັບໄຊ ແລະ ການດາວໂຫຼດ → ສິດອະນຸຍາດເວັບໄຊ → ${w} → ອະນຸຍາດ.\n2) ການຕັ້ງຄ່າໂທລະສັບ → ແອັບ → Samsung Internet → ສິດອະນຸຍາດ → ${w} → ອະນຸຍາດ.`;
@@ -289,6 +292,7 @@ function renderErr(gate){
   const den=[];if(c==='NotAllowedError'||c==='SecurityError')den.push('ກ້ອງ');if(g==='denied')den.push('ສະຖານທີ່');
   let m='';
   if(den.length)m=`${den.join(' ແລະ ')} ຖືກບລັອກໄວ້.\nແອັບເປີດສິດເອງບໍ່ໄດ້ ຕ້ອງເປີດໃນການຕັ້ງຄ່າ:\n\n`+helpSteps(den.join(' / '))+'\n\nແລ້ວກົດ "ລອງໃໝ່".';
+  else if(g==='off')m='GPS / ທີ່ຕັ້ງ (Location) ຂອງໂທລະສັບປິດຢູ່.\nດຶງແຖບດ້ານເທິງຂອງຈໍລົງ → ເປີດ "ທີ່ຕັ້ງ / Location" → ແລ້ວກົດ "ລອງໃໝ່".';
   else if(c==='NotReadableError'||c==='AbortError'||c==='TrackStartError')m='ກ້ອງກຳລັງຖືກໃຊ້ໂດຍແອັບອື່ນ (ເຊັ່ນ ກ້ອງ, WhatsApp, ວີດີໂອຄອນ). ປິດແອັບນັ້ນ ແລ້ວກົດ "ລອງໃໝ່".';
   else if(c==='NotFoundError'||c==='OverconstrainedError')m='ບໍ່ພົບກ້ອງໃນເຄື່ອງນີ້.';
   else if(c==='NoAPI')m='ບຣາວເຊີນີ້ບໍ່ຮອງຮັບກ້ອງ.\n'+helpSteps('ກ້ອງ');
@@ -297,6 +301,7 @@ function renderErr(gate){
   $('errRetry').textContent='ລອງໃໝ່';$('errMsg').textContent=m+(c?`\n(${c})`:'');box.classList.add('show');
 }
 function startAll(){startGeo();startCam()}
+statusEl.style.cursor='pointer';statusEl.onclick=()=>{if(G.lat==null||statusEl.className==='err')startGeo()};
 async function boot(){
   const q=async n=>{try{return (await navigator.permissions.query({name:n})).state}catch(e){return ''}};
   const [c,g]=await Promise.all([q('camera'),q('geolocation')]);
@@ -472,7 +477,8 @@ function startGeo(){
     if(!G.geoAt||dist(G.geoAt[0],G.geoAt[1],G.lat,G.lng)>80)reverseGeo();
     if(!G.mapAt||dist(G.mapAt[0],G.mapAt[1],G.lat,G.lng)>15){G.mapAt=[G.lat,G.lng];buildMap()}
     getWeather();
-  },e=>{setStatus('ບໍ່ໄດ້ຮັບ GPS: '+(e.code===1?'ບໍ່ອະນຸຍາດ':'ສັນຍານອ່ອນ'),'err');if(e.code===1){P.geo='denied';renderErr()}},
+  },e=>{setStatus('ບໍ່ໄດ້ຮັບ GPS: '+(e.code===1?'ບໍ່ອະນຸຍາດ':e.code===2?'GPS ປິດຢູ່':'ໝົດເວລາ')+' · ແຕະເພື່ອລອງໃໝ່','err');
+    if(e.code===1||e.code===2){P.geo=e.code===1?'denied':'off';renderErr()}},
   {enableHighAccuracy:true,maximumAge:3000,timeout:20000});
 }
 addEventListener('online',()=>{G.geoAt=null;updateStatus();getWeather(true)});addEventListener('offline',updateStatus);
