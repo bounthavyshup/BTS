@@ -49,7 +49,7 @@ input[type=text],input[type=number],select{width:100%;font:16px 'Noto Sans Lao',
 #viewer img,#viewer video{display:block;max-width:100%;max-height:70vh;margin:0 auto 14px;border-radius:12px;background:#111}
 #flash{position:fixed;inset:0;background:#fff;opacity:0;pointer-events:none;transition:opacity .25s}
 #err{position:absolute;left:0;right:0;top:calc(env(safe-area-inset-top) + 66px);display:none;justify-content:center;padding:16px;font-size:15px;line-height:1.6;z-index:2}
-#err>div{background:#1c1c1eee;border-radius:16px;padding:16px;max-width:460px;width:100%}
+#err>div{background:#1c1c1eee;border-radius:16px;padding:16px;max-width:460px;width:100%;max-height:calc(100vh - 300px);overflow:auto}
 #errMsg{white-space:pre-line}
 #err.show{display:flex}
 .hide{display:none!important}
@@ -91,7 +91,7 @@ input[type=text],input[type=number],select{width:100%;font:16px 'Noto Sans Lao',
 <div id="stage">
   <video id="video" playsinline autoplay muted></video>
   <canvas id="overlay"></canvas>
-  <div id="err"><div><div id="errMsg">ເປີດກ້ອງບໍ່ໄດ້</div><div class="row"><button class="btn gold" id="errRetry">ເປີດກ້ອງອີກຄັ້ງ</button><button class="btn gray" id="errPick">ເລືອກຮູບຈາກໂທລະສັບ</button></div></div></div>
+  <div id="err"><div><div id="errMsg">ເປີດກ້ອງບໍ່ໄດ້</div><div class="row"><button class="btn gold" id="errRetry">ລອງໃໝ່</button></div><div class="row"><button class="btn hide" id="errOpen">ເປີດໃນ Chrome</button><button class="btn gray" id="errPick">ເລືອກຮູບຈາກໂທລະສັບ</button></div></div></div>
   <div id="top">
     <button class="ibtn" id="flip" title="ປີ້ນກ້ອງ">⟲</button>
     <span id="status" class="wait">ກຳລັງຊອກຫາ GPS…</span>
@@ -252,30 +252,63 @@ function ask(msg){return new Promise(res=>{$('dlgMsg').textContent=msg;open_('dl
 /* ---------- ກ້ອງ ---------- */
 async function startCam(){
   if(stream)stream.getTracks().forEach(t=>t.stop());
-  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)return camErr({name:'NoAPI'});
+  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){P.cam='NoAPI';return renderErr()}
   // ລອງຫຼາຍແບບ: ບາງເຄື່ອງບໍ່ຮັບຄວາມລະອຽດສູງ
   const tries=[{video:{facingMode:{ideal:facing},width:{ideal:1920},height:{ideal:1080}},audio:false},{video:{facingMode:{ideal:facing}},audio:false},{video:true,audio:false}];
   let last=null;
   for(const c of tries){
     try{stream=await navigator.mediaDevices.getUserMedia(c);video.srcObject=stream;try{await video.play()}catch(e){}
-      $('err').classList.remove('show');return}
+      P.cam='';store.set('btscam_ok',true);return renderErr()}
     catch(e){last=e;if(e.name==='NotAllowedError'||e.name==='SecurityError')break}
   }
-  camErr(last||{});
+  P.cam=(last&&last.name)||'Error';renderErr();
 }
-async function camErr(e){
-  let st='';try{st=(await navigator.permissions.query({name:'camera'})).state}catch(_){}
-  const n=e.name||'';let m;
-  if(n==='NotAllowedError'||n==='SecurityError'||st==='denied')
-    m='ກ້ອງຖືກບລັອກໄວ້ ສຳລັບເວັບນີ້.\n1) ກົດ 🔒 ຂ້າງທີ່ຢູ່ເວັບ → ສິດອະນຸຍາດ (Permissions) → ກ້ອງ → ອະນຸຍາດ.\n2) ຖ້າຍັງບໍ່ໄດ້: ການຕັ້ງຄ່າໂທລະສັບ → ແອັບ → Samsung Internet ຫຼື Chrome → ສິດອະນຸຍາດ → ກ້ອງ → ອະນຸຍາດ.\nແລ້ວກົດ "ເປີດກ້ອງອີກຄັ້ງ".';
-  else if(n==='NotReadableError'||n==='AbortError'||n==='TrackStartError')
-    m='ກ້ອງກຳລັງຖືກໃຊ້ຢູ່ໂດຍແອັບອື່ນ (ເຊັ່ນ ກ້ອງ, WhatsApp, ວີດີໂອຄອນ).\nປິດແອັບນັ້ນ ແລ້ວກົດ "ເປີດກ້ອງອີກຄັ້ງ".';
-  else if(n==='NotFoundError'||n==='OverconstrainedError')m='ບໍ່ພົບກ້ອງໃນເຄື່ອງນີ້.';
-  else if(n==='NoAPI')m='ບຣາວເຊີນີ້ບໍ່ຮອງຮັບກ້ອງ. ລອງເປີດດ້ວຍ Chrome.';
-  else m='ເປີດກ້ອງບໍ່ໄດ້. ກົດ "ເປີດກ້ອງອີກຄັ້ງ".';
-  $('errMsg').textContent=m+(n?`\n(${n})`:'');$('err').classList.add('show');
+/* ---------- ສິດອະນຸຍາດ: ກວດບຣາວເຊີ ແລະ ບອກວິທີແກ້ ---------- */
+const UA=navigator.userAgent,isIOS=/iPhone|iPad|iPod/i.test(UA)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1),isAnd=/Android/i.test(UA);
+const inApp=/\bwv\b|FBAN|FBAV|FB_IAB|Instagram|Line\/|MicroMessenger|Zalo|WhatsApp|TikTok|musical_ly/i.test(UA)||(isIOS&&!/Safari\//.test(UA));
+const isSam=/SamsungBrowser/i.test(UA);
+const isChrome=isAnd&&/Chrome\/\d/.test(UA)&&!inApp&&!isSam&&!/EdgA|OPR|Opera|Miui|XiaoMi|HeyTap|UCBrowser|VivoBrowser|HuaweiBrowser|YaBrowser|Firefox|Brave/i.test(UA);
+const isStandalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+const P={cam:'',geo:''};
+function helpSteps(w){
+  if(inApp)return `ທ່ານເປີດຢູ່ໃນ WhatsApp / Facebook ຫຼື ແອັບອື່ນ ເຊິ່ງບໍ່ອະນຸຍາດ${w}.\nກົດປຸ່ມ "ເປີດໃນ ${isIOS?'Safari':'Chrome'}" ດ້ານລຸ່ມ.`;
+  if(isIOS)return `iPhone:\n1) ກົດ "aA" (ຫຼື ⚙) ຢູ່ແຖບທີ່ຢູ່ເວັບ → ການຕັ້ງຄ່າເວັບໄຊ → ${w} → ອະນຸຍາດ.\n2) ຫຼື ການຕັ້ງຄ່າ iPhone → Safari → ${w} → ອະນຸຍາດ.\n3) ສະຖານທີ່: ການຕັ້ງຄ່າ → ຄວາມເປັນສ່ວນຕົວ → ບໍລິການສະຖານທີ່ → ເປີດ.`;
+  if(isSam)return `Samsung Internet:\n1) ☰ → ການຕັ້ງຄ່າ → ເວັບໄຊ ແລະ ການດາວໂຫຼດ → ສິດອະນຸຍາດເວັບໄຊ → ${w} → ອະນຸຍາດ.\n2) ການຕັ້ງຄ່າໂທລະສັບ → ແອັບ → Samsung Internet → ສິດອະນຸຍາດ → ${w} → ອະນຸຍາດ.`;
+  if(isChrome&&isStandalone)return `ແອັບ BTS Camera:\n1) ກົດຄ້າງໄອຄອນ BTS Camera → ຂໍ້ມູນແອັບ (App info) → ສິດອະນຸຍາດ → ${w} → ອະນຸຍາດ.\n2) ຫຼື Chrome → ⋮ → ການຕັ້ງຄ່າ → ການຕັ້ງຄ່າເວັບໄຊ → ${w} → bounthavyshup.github.io → ອະນຸຍາດ.\n3) ການຕັ້ງຄ່າໂທລະສັບ → ແອັບ → Chrome → ສິດອະນຸຍາດ → ${w} → ອະນຸຍາດ.`;
+  if(isChrome)return `Chrome:\n1) ກົດໄອຄອນ ⚙ / 🔒 ຊ້າຍຂອງທີ່ຢູ່ເວັບ → ສິດອະນຸຍາດ → ${w} → ອະນຸຍາດ (ຫຼື "ຣີເຊັດສິດອະນຸຍາດ").\n2) ການຕັ້ງຄ່າໂທລະສັບ → ແອັບ → Chrome → ສິດອະນຸຍາດ → ${w} → ອະນຸຍາດ.`;
+  return `ບຣາວເຊີນີ້ບາງລຸ້ນບໍ່ຖາມສິດອະນຸຍາດ. ແນະນຳກົດ "ເປີດໃນ Chrome" ດ້ານລຸ່ມ.\nຫຼື: ການຕັ້ງຄ່າໂທລະສັບ → ແອັບ → (ບຣາວເຊີນີ້) → ສິດອະນຸຍາດ → ${w} → ອະນຸຍາດ.`;
 }
-$('errRetry').onclick=()=>startCam();
+function renderErr(gate){
+  const box=$('err'),c=P.cam,g=P.geo;
+  $('errOpen').classList.toggle('hide',!((isAnd&&!isChrome)||(isIOS&&inApp)));
+  $('errOpen').textContent=isIOS?'ເປີດໃນ Safari':'ເປີດໃນ Chrome';
+  if(gate){
+    $('errMsg').textContent='BTS Camera ຕ້ອງການສິດໃຊ້:\n📷 ກ້ອງ — ຖ່າຍຮູບ ແລະ ວີດີໂອ\n📍 ສະຖານທີ່ (GPS) — ພິກັດ ແລະ ໂຄງການ\n\nກົດປຸ່ມດ້ານລຸ່ມ ແລ້ວເລືອກ "ອະນຸຍາດ" ເມື່ອໂທລະສັບຖາມ.';
+    $('errRetry').textContent='ອະນຸຍາດ ແລະ ເລີ່ມໃຊ້';box.classList.add('show');return;
+  }
+  const den=[];if(c==='NotAllowedError'||c==='SecurityError')den.push('ກ້ອງ');if(g==='denied')den.push('ສະຖານທີ່');
+  let m='';
+  if(den.length)m=`${den.join(' ແລະ ')} ຖືກບລັອກໄວ້.\nແອັບເປີດສິດເອງບໍ່ໄດ້ ຕ້ອງເປີດໃນການຕັ້ງຄ່າ:\n\n`+helpSteps(den.join(' / '))+'\n\nແລ້ວກົດ "ລອງໃໝ່".';
+  else if(c==='NotReadableError'||c==='AbortError'||c==='TrackStartError')m='ກ້ອງກຳລັງຖືກໃຊ້ໂດຍແອັບອື່ນ (ເຊັ່ນ ກ້ອງ, WhatsApp, ວີດີໂອຄອນ). ປິດແອັບນັ້ນ ແລ້ວກົດ "ລອງໃໝ່".';
+  else if(c==='NotFoundError'||c==='OverconstrainedError')m='ບໍ່ພົບກ້ອງໃນເຄື່ອງນີ້.';
+  else if(c==='NoAPI')m='ບຣາວເຊີນີ້ບໍ່ຮອງຮັບກ້ອງ.\n'+helpSteps('ກ້ອງ');
+  else if(c)m='ເປີດກ້ອງບໍ່ໄດ້. ກົດ "ລອງໃໝ່".';
+  if(!m){box.classList.remove('show');return}
+  $('errRetry').textContent='ລອງໃໝ່';$('errMsg').textContent=m+(c?`\n(${c})`:'');box.classList.add('show');
+}
+function startAll(){startGeo();startCam()}
+async function boot(){
+  const q=async n=>{try{return (await navigator.permissions.query({name:n})).state}catch(e){return ''}};
+  const [c,g]=await Promise.all([q('camera'),q('geolocation')]);
+  if(c==='granted'||c==='denied'||g==='denied'||store.get('btscam_ok',false))return startAll();
+  renderErr(true); // ໜ້າຂໍສິດ: ບາງເຄື່ອງຖາມສະເພາະຕອນຜູ້ໃຊ້ກົດປຸ່ມ
+}
+$('errRetry').onclick=()=>startAll();
+$('errOpen').onclick=()=>{
+  const u=location.href;
+  if(isIOS){location.href='x-safari-'+u;return}
+  location.href=`intent://${location.host}${location.pathname}${location.search}#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=${encodeURIComponent(u)};end`;
+};
 $('flip').onclick=()=>{if(rec)return;facing=facing==='environment'?'user':'environment';startCam()};
 
 /* ---------- ແຜນທີ່ (Web Mercator) ---------- */
@@ -426,17 +459,22 @@ function updateStatus(){
   const inLaos=G.lat>LAOS.s&&G.lat<LAOS.n&&G.lng>LAOS.w&&G.lng<LAOS.e;
   setStatus((inLaos?'GPS ✓ ':'GPS ✓ (ນອກລາວ) ')+'±'+G.acc+' ມ'+(navigator.onLine?'':' · ອອບລາຍ'),'ok');
 }
-if('geolocation' in navigator){
-  navigator.geolocation.watchPosition(p=>{
+let geoId=null;
+function startGeo(){
+  if(!('geolocation' in navigator))return setStatus('ເຄື່ອງນີ້ບໍ່ຮອງຮັບ GPS','err');
+  if(geoId!=null)navigator.geolocation.clearWatch(geoId);
+  if(G.lat==null)setStatus('ກຳລັງຊອກຫາ GPS…','wait');
+  geoId=navigator.geolocation.watchPosition(p=>{
+    if(P.geo){P.geo='';renderErr()}
     G.lat=p.coords.latitude;G.lng=p.coords.longitude;G.acc=Math.round(p.coords.accuracy);
     checkProj();updateStatus();
     if(geoCache&&!G.place&&dist(geoCache.lat,geoCache.lng,G.lat,G.lng)<3000){G.place=geoCache.place;G.near=geoCache.near}
     if(!G.geoAt||dist(G.geoAt[0],G.geoAt[1],G.lat,G.lng)>80)reverseGeo();
     if(!G.mapAt||dist(G.mapAt[0],G.mapAt[1],G.lat,G.lng)>15){G.mapAt=[G.lat,G.lng];buildMap()}
     getWeather();
-  },e=>setStatus('ບໍ່ໄດ້ຮັບ GPS: '+(e.code===1?'ບໍ່ອະນຸຍາດ':'ສັນຍານອ່ອນ'),'err'),
+  },e=>{setStatus('ບໍ່ໄດ້ຮັບ GPS: '+(e.code===1?'ບໍ່ອະນຸຍາດ':'ສັນຍານອ່ອນ'),'err');if(e.code===1){P.geo='denied';renderErr()}},
   {enableHighAccuracy:true,maximumAge:3000,timeout:20000});
-}else setStatus('ເຄື່ອງນີ້ບໍ່ຮອງຮັບ GPS','err');
+}
 addEventListener('online',()=>{G.geoAt=null;updateStatus();getWeather(true)});addEventListener('offline',updateStatus);
 
 /* ---------- ຊື່ສະຖານທີ່ (OpenStreetMap Nominatim) ---------- */
@@ -656,7 +694,7 @@ addEventListener('beforeinstallprompt',e=>{e.preventDefault();installEvt=e;$('in
 $('installBtn').onclick=async()=>{if(!installEvt)return;installEvt.prompt();await installEvt.userChoice;installEvt=null;$('installBtn').classList.add('hide')};
 
 document.fonts&&document.fonts.load("700 20px 'Noto Sans Lao'").then(drawOverlay);
-loadShared();startCam();drawOverlay();
+loadShared();boot();drawOverlay();
 }
 </script>
 </body>
