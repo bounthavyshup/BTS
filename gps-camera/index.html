@@ -91,7 +91,7 @@ input[type=text],input[type=number],select{width:100%;font:16px 'Noto Sans Lao',
 <div id="stage">
   <video id="video" playsinline autoplay muted></video>
   <canvas id="overlay"></canvas>
-  <div id="err"><div><div id="errMsg">ເປີດກ້ອງບໍ່ໄດ້</div><div class="row"><button class="btn gold" id="errRetry">ລອງໃໝ່</button></div><div class="row"><button class="btn hide" id="errOpen">ເປີດໃນ Chrome</button><button class="btn gray" id="errPick">ເລືອກຮູບຈາກໂທລະສັບ</button></div></div></div>
+  <div id="err"><div><button class="x" id="errClose" style="float:right;margin:0 0 6px 8px">✕</button><div id="errMsg">ເປີດກ້ອງບໍ່ໄດ້</div><div class="row"><button class="btn gold" id="errRetry">ລອງໃໝ່</button></div><div class="row"><button class="btn hide" id="errOpen">ເປີດໃນ Chrome</button><button class="btn gray" id="errPick">ເລືອກຮູບຈາກໂທລະສັບ</button></div></div></div>
   <div id="top">
     <button class="ibtn" id="flip" title="ປີ້ນກ້ອງ">⟲</button>
     <span id="status" class="wait">ກຳລັງຊອກຫາ GPS…</span>
@@ -292,6 +292,7 @@ function renderErr(gate){
   const den=[];if(c==='NotAllowedError'||c==='SecurityError')den.push('ກ້ອງ');if(g==='denied')den.push('ສະຖານທີ່');
   let m='';
   if(den.length)m=`${den.join(' ແລະ ')} ຖືກບລັອກໄວ້.\nແອັບເປີດສິດເອງບໍ່ໄດ້ ຕ້ອງເປີດໃນການຕັ້ງຄ່າ:\n\n`+helpSteps(den.join(' / '))+'\n\nແລ້ວກົດ "ລອງໃໝ່".';
+  else if(g==='slow')m='ຍັງບໍ່ໄດ້ຮັບພິກັດ GPS.\n• ເປີດ "ທີ່ຕັ້ງ / Location" ໃນໂທລະສັບ (ດຶງແຖບດ້ານເທິງລົງ).\n• ຖ້າຢູ່ໃນຕຶກ: ອອກໄປໃກ້ປ່ອງຢ້ຽມ ຫຼື ກາງແຈ້ງ 1 ນາທີ.\n• ຖ້າແອັບບໍ່ເຄີຍຖາມສິດສະຖານທີ່:\n'+helpSteps('ສະຖານທີ່')+'\n\nແລ້ວກົດ "ລອງໃໝ່".';
   else if(g==='off')m='GPS / ທີ່ຕັ້ງ (Location) ຂອງໂທລະສັບປິດຢູ່.\nດຶງແຖບດ້ານເທິງຂອງຈໍລົງ → ເປີດ "ທີ່ຕັ້ງ / Location" → ແລ້ວກົດ "ລອງໃໝ່".';
   else if(c==='NotReadableError'||c==='AbortError'||c==='TrackStartError')m='ກ້ອງກຳລັງຖືກໃຊ້ໂດຍແອັບອື່ນ (ເຊັ່ນ ກ້ອງ, WhatsApp, ວີດີໂອຄອນ). ປິດແອັບນັ້ນ ແລ້ວກົດ "ລອງໃໝ່".';
   else if(c==='NotFoundError'||c==='OverconstrainedError')m='ບໍ່ພົບກ້ອງໃນເຄື່ອງນີ້.';
@@ -309,6 +310,7 @@ async function boot(){
   renderErr(true); // ໜ້າຂໍສິດ: ບາງເຄື່ອງຖາມສະເພາະຕອນຜູ້ໃຊ້ກົດປຸ່ມ
 }
 $('errRetry').onclick=()=>startAll();
+$('errClose').onclick=()=>$('err').classList.remove('show');
 $('errOpen').onclick=()=>{
   const u=location.href;
   if(isIOS){location.href='x-safari-'+u;return}
@@ -464,22 +466,33 @@ function updateStatus(){
   const inLaos=G.lat>LAOS.s&&G.lat<LAOS.n&&G.lng>LAOS.w&&G.lng<LAOS.e;
   setStatus((inLaos?'GPS ✓ ':'GPS ✓ (ນອກລາວ) ')+'±'+G.acc+' ມ'+(navigator.onLine?'':' · ອອບລາຍ'),'ok');
 }
-let geoId=null;
+let geoId=null,geoHint=0;
+function onPos(p){
+  if(P.geo){P.geo='';renderErr()}
+  // ບໍ່ເອົາຄ່າທີ່ຫຍາບກວ່າເກົ່າຫຼາຍ ຖ້າຄ່າເກົ່າຍັງໃໝ່ຢູ່
+  if(G.lat!=null&&p.coords.accuracy>G.acc*1.5&&Date.now()-(G.t||0)<30000)return;
+  G.t=Date.now();
+  G.lat=p.coords.latitude;G.lng=p.coords.longitude;G.acc=Math.round(p.coords.accuracy);
+  checkProj();updateStatus();
+  if(geoCache&&!G.place&&dist(geoCache.lat,geoCache.lng,G.lat,G.lng)<3000){G.place=geoCache.place;G.near=geoCache.near}
+  if(!G.geoAt||dist(G.geoAt[0],G.geoAt[1],G.lat,G.lng)>80)reverseGeo();
+  if(!G.mapAt||dist(G.mapAt[0],G.mapAt[1],G.lat,G.lng)>15){G.mapAt=[G.lat,G.lng];buildMap()}
+  getWeather();
+}
+function onGeoErr(e){
+  if(e.code===3&&G.lat!=null)return;
+  setStatus('ບໍ່ໄດ້ຮັບ GPS: '+(e.code===1?'ບໍ່ອະນຸຍາດ':e.code===2?'GPS ປິດຢູ່':'ໝົດເວລາ')+' · ແຕະເພື່ອລອງໃໝ່','err');
+  if(e.code===1||e.code===2){P.geo=e.code===1?'denied':'off';renderErr()}
+}
 function startGeo(){
   if(!('geolocation' in navigator))return setStatus('ເຄື່ອງນີ້ບໍ່ຮອງຮັບ GPS','err');
   if(geoId!=null)navigator.geolocation.clearWatch(geoId);
   if(G.lat==null)setStatus('ກຳລັງຊອກຫາ GPS…','wait');
-  geoId=navigator.geolocation.watchPosition(p=>{
-    if(P.geo){P.geo='';renderErr()}
-    G.lat=p.coords.latitude;G.lng=p.coords.longitude;G.acc=Math.round(p.coords.accuracy);
-    checkProj();updateStatus();
-    if(geoCache&&!G.place&&dist(geoCache.lat,geoCache.lng,G.lat,G.lng)<3000){G.place=geoCache.place;G.near=geoCache.near}
-    if(!G.geoAt||dist(G.geoAt[0],G.geoAt[1],G.lat,G.lng)>80)reverseGeo();
-    if(!G.mapAt||dist(G.mapAt[0],G.mapAt[1],G.lat,G.lng)>15){G.mapAt=[G.lat,G.lng];buildMap()}
-    getWeather();
-  },e=>{setStatus('ບໍ່ໄດ້ຮັບ GPS: '+(e.code===1?'ບໍ່ອະນຸຍາດ':e.code===2?'GPS ປິດຢູ່':'ໝົດເວລາ')+' · ແຕະເພື່ອລອງໃໝ່','err');
-    if(e.code===1||e.code===2){P.geo=e.code===1?'denied':'off';renderErr()}},
-  {enableHighAccuracy:true,maximumAge:3000,timeout:20000});
+  // 1) ພິກັດໄວຈາກ WiFi / ເສົາສັນຍານ (ໃຊ້ໄດ້ໃນຕຶກ)  2) GPS ລະອຽດ ຕິດຕາມຕໍ່ເນື່ອງ
+  navigator.geolocation.getCurrentPosition(onPos,()=>{},{enableHighAccuracy:false,maximumAge:300000,timeout:15000});
+  geoId=navigator.geolocation.watchPosition(onPos,onGeoErr,{enableHighAccuracy:true,maximumAge:5000,timeout:30000});
+  clearTimeout(geoHint);
+  geoHint=setTimeout(()=>{if(G.lat==null&&!P.geo){P.geo='slow';setStatus('ຍັງບໍ່ໄດ້ GPS · ແຕະເພື່ອລອງໃໝ່','err');renderErr()}},15000);
 }
 addEventListener('online',()=>{G.geoAt=null;updateStatus();getWeather(true)});addEventListener('offline',updateStatus);
 
