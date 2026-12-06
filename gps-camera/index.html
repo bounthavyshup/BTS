@@ -134,7 +134,7 @@ input[type=text],input[type=number],select{width:100%;font:16px 'Noto Sans Lao',
     <label>ບັນທຶກລົງໂທລະສັບອັດຕະໂນມັດ (ໂຟນເດີ Download)</label>
     <select id="sAuto"><option value="on">ເປີດ</option><option value="off">ປິດ</option></select>
     <label>ຫຼັງຖ່າຍຮູບ</label>
-    <select id="sView"><option value="show">ເປີດເບິ່ງຮູບ</option><option value="quick">ຖ່າຍຕໍ່ເລີຍ (ບໍ່ເປີດຮູບ)</option></select>
+    <select id="sView"><option value="show">ເປີດເບິ່ງຮູບ (ເມື່ອປິດບັນທຶກອັດຕະໂນມັດ)</option><option value="quick">ຖ່າຍຕໍ່ເລີຍ (ບໍ່ເປີດຮູບ)</option></select>
     <label>ສະພາບອາກາດ (ສະແດງເທິງຮູບ/ວີດີໂອ)</label>
     <select id="sWx"><option value="on">ສະແດງ</option><option value="off">ບໍ່ສະແດງ</option></select>
     <label>ຄຸນນະພາບວີດີໂອ</label>
@@ -611,7 +611,8 @@ async function showResult(blob,kind,thumb){
   setThumb(thumb);
   // ບັນທຶກລົງໂທລະສັບອັດຕະໂນມັດ (Android: ໂຟນເດີ Download → ເຫັນໃນຄັງຮູບ)
   if(S.auto==='on'&&!isIOS){try{download(blob,item.name);toast('ບັນທຶກລົງໂທລະສັບແລ້ວ ✓')}catch(e){}}
-  if(S.view==='quick'){if(S.auto!=='on'||isIOS)toast('ເກັບໄວ້ໃນຄັງຮູບຂອງແອັບແລ້ວ ✓');return}
+  // ບັນທຶກອັດຕະໂນມັດແລ້ວ ຫຼື ໂໝດຖ່າຍຕໍ່: ບໍ່ເປີດໜ້າເບິ່ງຮູບ (ກົດຫ້ອງສີ່ຫຼ່ຽມເພື່ອເບິ່ງ)
+  if(S.view==='quick'||(S.auto==='on'&&!isIOS)){if(S.auto!=='on'||isIOS)toast('ເກັບໄວ້ໃນຄັງຮູບຂອງແອັບແລ້ວ ✓');return}
   openItem(item);
 }
 function openItem(item){
