@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <title>BTS ສາງ</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#16a34a">
+<meta name="theme-color" content="#1e88e5">
 <meta name="description" content="ລະບົບສາງ ແລະ ຈັດຊື້ ບໍລິສັດ BTS">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
@@ -14,18 +14,18 @@
 <meta name="apple-mobile-web-app-title" content="BTS ສາງ">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <style>
-  html,body{margin:0;height:100%;background:#0d5c33;overflow:hidden;font-family:'Noto Sans Lao',system-ui,sans-serif}
+  html,body{margin:0;height:100%;background:#0d47a1;overflow:hidden;font-family:'Noto Sans Lao',system-ui,sans-serif}
   #app{position:fixed;inset:0;width:100%;height:100dvh;border:0;display:block;background:#f3f5f8;
     padding:env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area-inset-left);box-sizing:border-box}
   #splash{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;
-    background:linear-gradient(135deg,#1fa35a,#0d5c33);color:#fff;z-index:5;transition:opacity .45s}
+    background:linear-gradient(135deg,#1e88e5,#0d47a1);color:#fff;z-index:5;transition:opacity .45s}
   #splash.hide{opacity:0;pointer-events:none}
   #splash img{width:112px;height:112px;border-radius:26px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
   #splash b{font-size:22px;letter-spacing:.3px}
   .spin{width:34px;height:34px;border:4px solid rgba(255,255,255,.3);border-top-color:#f6d77a;border-radius:50%;animation:s 0.9s linear infinite}
   @keyframes s{to{transform:rotate(360deg)}}
   #msg{font-size:14px;opacity:.85;text-align:center;padding:0 24px;min-height:20px}
-  .btn{background:#f6d77a;color:#0d5c33;border:0;border-radius:12px;padding:11px 20px;font:inherit;font-weight:700;font-size:15px;cursor:pointer}
+  .btn{background:#f6d77a;color:#0d47a1;border:0;border-radius:12px;padding:11px 20px;font:inherit;font-weight:700;font-size:15px;cursor:pointer}
   #inst{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:6;display:none;align-items:center;gap:10px;
     background:#fff;color:#1d2733;border-radius:14px;padding:10px 12px;box-shadow:0 8px 28px rgba(0,0,0,.25);font-size:14px}
   #inst img{width:40px;height:40px;border-radius:10px}
@@ -34,19 +34,19 @@
   #guide{position:fixed;inset:0;z-index:30;background:rgba(0,0,0,.72);display:none;color:#fff}
   #guide.on{display:block}
   #guide .card{position:absolute;left:16px;right:16px;top:22%;background:#fff;color:#1d2733;border-radius:18px;padding:18px 18px 14px;font-size:15px;line-height:1.6;box-shadow:0 10px 30px rgba(0,0,0,.3)}
-  #guide .card h3{margin:0 0 8px;font-size:18px;color:#0d5c33}
+  #guide .card h3{margin:0 0 8px;font-size:18px;color:#0d47a1}
   #guide .card ol{margin:0;padding-left:22px}
   #guide .card .btn{width:100%;margin-top:12px}
   #guide .arrow{position:absolute;font-size:46px;animation:bob 1s ease-in-out infinite}
   @keyframes bob{50%{transform:translateY(10px)}}
   #scan{position:fixed;inset:0;z-index:20;background:#000;display:none;flex-direction:column}
   #scan.on{display:flex}
-  #scanbar{display:flex;align-items:center;gap:10px;padding:calc(10px + env(safe-area-inset-top)) 14px 10px;color:#fff;background:#0d5c33;font-size:16px;font-weight:700}
+  #scanbar{display:flex;align-items:center;gap:10px;padding:calc(10px + env(safe-area-inset-top)) 14px 10px;color:#fff;background:#0d47a1;font-size:16px;font-weight:700}
   #scanbar .btn{margin-left:auto;padding:8px 16px}
   #sreader{flex:1;width:100%;overflow:hidden;display:flex;align-items:center;justify-content:center}
   #sreader video{width:100%!important;height:auto!important;max-height:100%;object-fit:cover}
-  #sinfo{color:#fff;text-align:center;padding:12px 14px calc(14px + env(safe-area-inset-bottom));font-size:15px;min-height:24px;background:#0d5c33}
-  #sinfo.ok{background:#16a34a}
+  #sinfo{color:#fff;text-align:center;padding:12px 14px calc(14px + env(safe-area-inset-bottom));font-size:15px;min-height:24px;background:#0d47a1}
+  #sinfo.ok{background:#1e88e5}
 </style>
 </head>
 <body>
