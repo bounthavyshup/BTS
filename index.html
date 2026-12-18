@@ -1,11 +1,297 @@
 <!DOCTYPE html>
+<html lang="lo">
+<head>
+<meta charset="utf-8">
+<title>BTS GROUP</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#065f46">
+<meta name="description" content="ລວມທຸກລະບົບຂອງບໍລິສັດ BTS ໄວ້ບ່ອນດຽວ: ບັນຊີ, ລົງເວລາ, ສາງ, ໂຄງການ, ເອກະສານ">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="BTS GROUP">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Lao:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{--g1:#10a36f;--g2:#065f46;--g3:#053d2e;--gold:#f6d77a;--bg:#f1f5f4;--ink:#13221c;--mut:#5e6f68;--rail:76px;--top:48px}
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font-family:'Noto Sans Lao',system-ui,sans-serif;overflow:hidden;-webkit-tap-highlight-color:transparent}
+  button{font:inherit;cursor:pointer}
 
-<html>
-   <head>
-<meta name="viewport" content="width=device-width, initial-scale=1">
-      <base target="_top">
-   </head>
-   <body>
-      <iframe style="position: absolute;top: 0;left: 0;width: 100%;height: 100%;border: 0;" src="https://script.google.com/macros/s/AKfycbw01TYAfC7EjJKnTJnpzzFOxyCsWz7cotgH0EvhoZxAiveYJuyjDuXvaMbwXyCxE-0/exec"></iframe>
-   </body>
+  /* ---------- ແຖບນຳທາງ ---------- */
+  #nav{position:fixed;z-index:20;background:linear-gradient(180deg,var(--g2),var(--g3));color:#fff;display:flex}
+  .nb{position:relative;border:0;background:none;color:rgba(255,255,255,.78);display:flex;align-items:center;justify-content:center;border-radius:12px;transition:background .15s,color .15s}
+  .nb img{width:30px;height:30px;border-radius:8px;display:block}
+  .nb .ic{width:30px;height:30px;display:flex;align-items:center;justify-content:center;font-size:20px}
+  .nb:hover{background:rgba(255,255,255,.1);color:#fff}
+  .nb.on{background:rgba(255,255,255,.18);color:#fff}
+  .nb.on::before{content:'';position:absolute;background:var(--gold);border-radius:3px}
+  .nb .dot{position:absolute;width:8px;height:8px;border-radius:50%;background:#4ade80;border:2px solid var(--g2);display:none}
+  .nb.live .dot{display:block}
+  .nb .lb{font-size:11px;line-height:1.2;white-space:nowrap}
+  .tools{display:flex;gap:4px}
+  .tb{border:0;background:rgba(255,255,255,.1);color:#fff;border-radius:10px;width:36px;height:36px;font-size:17px;display:none;align-items:center;justify-content:center}
+  body.inapp .tb{display:flex}
+  .tb:hover{background:rgba(255,255,255,.22)}
+
+  /* ຄອມ: ແຖບຊ້າຍ */
+  @media (min-width:900px){
+    #nav{left:0;top:0;bottom:0;width:var(--rail);flex-direction:column;align-items:center;padding:12px 0 10px;gap:6px}
+    #nav .logo{width:44px;height:44px;border-radius:12px;margin-bottom:8px;cursor:pointer}
+    .nb{flex-direction:column;gap:4px;width:64px;padding:8px 0}
+    .nb.on::before{left:-6px;top:12px;bottom:12px;width:4px}
+    .nb .dot{top:6px;right:12px}
+    .tools{margin-top:auto;flex-direction:column}
+    #main{position:fixed;left:var(--rail);top:0;right:0;bottom:0}
+  }
+  /* ມືຖື: ແຖບເທິງບາງໆ */
+  @media (max-width:899px){
+    #nav{left:0;right:0;top:0;height:calc(var(--top) + env(safe-area-inset-top));padding:env(safe-area-inset-top) 6px 0;align-items:center;gap:2px}
+    #nav .logo{display:none}
+    #chips{display:flex;gap:2px;flex:1;overflow-x:auto;scrollbar-width:none}
+    #chips::-webkit-scrollbar{display:none}
+    .nb{height:40px;padding:0 9px;gap:6px;flex:0 0 auto}
+    .nb img{width:26px;height:26px;border-radius:7px}
+    .nb .lb{font-size:12.5px;display:none}
+    .nb.on .lb{display:inline}
+    .nb.on::before{left:10px;right:10px;bottom:-1px;height:3px}
+    .nb .dot{top:3px;left:28px}
+    .tb{width:34px;height:34px}
+    #main{position:fixed;left:0;right:0;top:calc(var(--top) + env(safe-area-inset-top));bottom:0}
+    body.home #nav{display:none}
+    body.home #main{top:0}
+  }
+  @media (min-width:900px){ #chips{display:flex;flex-direction:column;gap:6px} }
+
+  /* ---------- ໜ້າຫຼັກ ---------- */
+  #home{position:absolute;inset:0;overflow-y:auto;-webkit-overflow-scrolling:touch}
+  body.inapp #home{display:none}
+  .hero{background:radial-gradient(120% 140% at 10% 0%,var(--g1) 0%,var(--g2) 55%,var(--g3) 100%);color:#fff;
+    padding:calc(26px + env(safe-area-inset-top)) 22px 70px;position:relative;overflow:hidden}
+  .hero::after{content:'';position:absolute;right:-80px;top:-60px;width:280px;height:280px;border-radius:50%;background:rgba(255,255,255,.06)}
+  .hero .row{display:flex;align-items:center;gap:14px;max-width:1080px;margin:0 auto;position:relative;z-index:1}
+  .hero .brand{height:96px;width:auto;max-width:62vw;object-fit:contain;filter:drop-shadow(0 3px 8px rgba(0,0,0,.25))}
+  .hero .hi{margin-top:14px}
+  .hero h1{color:var(--gold)}
+  @media (max-width:520px){.hero .brand{height:72px}.hero .clock b{font-size:20px}}
+  .hero h1{margin:0;font-size:22px;line-height:1.3}
+  .hero p{margin:2px 0 0;opacity:.85;font-size:14px}
+  .hero .clock{margin-left:auto;text-align:right;font-size:13px;opacity:.9}
+  .hero .clock b{display:block;font-size:24px;letter-spacing:.5px}
+  .wrap{max-width:1080px;margin:-48px auto 0;padding:0 16px 28px;position:relative;z-index:2}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+  .card{background:#fff;border-radius:18px;padding:16px;box-shadow:0 4px 18px rgba(6,95,70,.10);display:flex;flex-direction:column;gap:12px;
+    border:1px solid rgba(6,95,70,.06);transition:transform .15s,box-shadow .15s;cursor:pointer;position:relative}
+  .card:hover{transform:translateY(-2px);box-shadow:0 10px 26px rgba(6,95,70,.16)}
+  .card:active{transform:scale(.985)}
+  .card .top{display:flex;align-items:center;gap:12px}
+  .card img{width:54px;height:54px;border-radius:14px;flex:0 0 auto}
+  .card h3{margin:0;font-size:17px}
+  .card small{color:var(--mut);font-size:13px;line-height:1.5;display:block}
+  .card .acts{display:flex;gap:8px;margin-top:auto}
+  .card .go{flex:1;border:0;border-radius:11px;padding:9px;background:var(--c,#059669);color:#fff;font-weight:700;font-size:14px}
+  .card .nw{border:1px solid #dbe5e1;background:#fff;border-radius:11px;padding:0 12px;color:var(--mut);font-size:14px;text-decoration:none;display:flex;align-items:center}
+  .card .live{position:absolute;top:12px;right:12px;font-size:11px;color:#15803d;background:#dcfce7;border-radius:20px;padding:2px 8px;display:none}
+  .card.isLive .live{display:block}
+  .sec{margin:22px 4px 10px;font-size:14px;color:var(--mut);font-weight:700}
+  .mini{display:flex;flex-wrap:wrap;gap:10px}
+  .mini a{display:flex;align-items:center;gap:10px;background:#fff;border-radius:14px;padding:8px 14px 8px 8px;text-decoration:none;color:var(--ink);
+    box-shadow:0 2px 10px rgba(6,95,70,.08);font-size:14px}
+  .mini img{width:34px;height:34px;border-radius:9px}
+  .foot{text-align:center;color:#94a3a0;font-size:12px;margin-top:26px}
+  .note{background:#fff7e0;border:1px solid #f6d77a;color:#6b5310;border-radius:12px;padding:10px 12px;font-size:13px;line-height:1.6;margin-top:14px}
+
+  /* ---------- ກອບແອບ ---------- */
+  .appf{position:absolute;inset:0;width:100%;height:100%;border:0;display:none;background:#f3f5f8}
+  .appf.on{display:block}
+
+  /* ---------- ແຖບຕິດຕັ້ງ ---------- */
+  #inst{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:40;display:none;align-items:center;gap:10px;max-width:520px;margin:0 auto;
+    background:#fff;color:#1d2733;border-radius:14px;padding:10px 12px;box-shadow:0 8px 28px rgba(0,0,0,.25);font-size:14px;cursor:pointer}
+  #inst img{width:40px;height:40px;border-radius:10px}
+  #inst .btn{background:var(--gold);color:var(--g3);border:0;border-radius:10px;padding:8px 14px;font-weight:700;white-space:nowrap}
+  #inst .x{margin-left:auto;background:none;border:0;font-size:20px;color:#6b7785}
+  #guide{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.72);display:none}
+  #guide.on{display:block}
+  #guide .gc{position:absolute;left:16px;right:16px;top:22%;max-width:480px;margin:0 auto;background:#fff;border-radius:18px;padding:18px;font-size:15px;line-height:1.6}
+  #guide h3{margin:0 0 8px;color:var(--g2)}
+  #guide ol{margin:0;padding-left:22px}
+  #guide .ok{width:100%;margin-top:12px;background:var(--gold);color:var(--g3);border:0;border-radius:12px;padding:11px;font-weight:700}
+  #toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(20px);opacity:0;z-index:60;
+    background:#13221c;color:#fff;padding:9px 16px;border-radius:20px;font-size:13.5px;transition:all .25s;pointer-events:none;white-space:nowrap}
+  #toast.on{opacity:1;transform:translateX(-50%)}
+</style>
+</head>
+<body class="home">
+
+<nav id="nav">
+  <img class="logo" src="icon-192.png" alt="BTS GROUP" onclick="go('')" title="ໜ້າຫຼັກ">
+  <button class="nb" id="nb-home" onclick="go('')" title="ໜ້າຫຼັກ"><span class="ic">⌂</span><span class="lb">ໜ້າຫຼັກ</span></button>
+  <div id="chips"></div>
+  <div class="tools">
+    <button class="tb" onclick="reloadCur()" title="ໂຫຼດລະບົບນີ້ໃໝ່">↻</button>
+    <button class="tb" onclick="openNew()" title="ເປີດໃນແຖບໃໝ່">↗</button>
+  </div>
+</nav>
+
+<main id="main">
+  <section id="home">
+    <div class="hero">
+      <div class="row">
+        <img class="brand" src="logo.png" alt="ບໍລິສັດ ກຸ່ມບຸນທະວີຊັບ ຈຳກັດ — BOUNTHAVYSUB GROUP CO.,LTD">
+        <div class="clock"><b id="clk">--:--</b><span id="dt"></span></div>
+      </div>
+      <div class="row hi">
+        <div><h1 id="greet">ສະບາຍດີ</h1><p>BTS GROUP — ທຸກລະບົບຂອງບໍລິສັດຢູ່ບ່ອນດຽວ</p></div>
+      </div>
+    </div>
+    <div class="wrap">
+      <div class="grid" id="grid"></div>
+      <div class="sec">ເຄື່ອງມືອື່ນ</div>
+      <div class="mini">
+        <a href="gps-camera/" target="_blank" rel="noopener"><img src="gps-camera/icon-192.png" alt="">BTS Camera (ກ້ອງ GPS)</a>
+      </div>
+      <div class="note">💡 ແຕ່ລະລະບົບຍັງເຂົ້າສູ່ລະບົບແຍກກັນຄືເກົ່າ. ເປີດແລ້ວລະບົບຈະຄ້າງໄວ້ ສະຫຼັບໄປມາໄດ້ໂດຍບໍ່ຕ້ອງໂຫຼດໃໝ່ (ຈຸດສີຂຽວ = ເປີດຢູ່).</div>
+      <div class="foot">BOUNTHAVYSUB GROUP CO.,LTD © <span id="yr"></span></div>
+    </div>
+  </section>
+</main>
+
+<div id="inst"><img src="icon-192.png" alt=""><span id="insttxt">ຕິດຕັ້ງ <b>BTS GROUP</b> ໄວ້ໜ້າຈໍ — ເປີດທຸກລະບົບຈາກໄອຄອນດຽວ</span><button class="btn">ຕິດຕັ້ງ</button><button class="x" onclick="event.stopPropagation();hideInst()">✕</button></div>
+<div id="guide" onclick="this.classList.remove('on')"><div class="gc" id="gcard"></div></div>
+<div id="toast"></div>
+
+<script>
+/* ລາຍການລະບົບ — ລິ້ງແມ່ນແອັບທີ່ຢູ່ໃນ GitHub (bounthavyshup/BTS) ໂຟນເດີດຽວກັນນີ້
+   ເພີ່ມລະບົບໃໝ່: ເພີ່ມ 1 ແຖວ { id, name, short, desc, path, color } */
+var APPS = [
+  { id: 'finance',   name: 'ລະບົບບັນຊີ',       short: 'ບັນຊີ',    desc: 'ລາຍຮັບ-ລາຍຈ່າຍ, ໜີ້, ແຜນຂໍເບີກ, ທີມຮັບເໝົາ', path: 'finance/',   color: '#059669' },
+  { id: 'hr',        name: 'ລະບົບລົງເວລາ',     short: 'ລົງເວລາ',  desc: 'ລົງເວລາເຂົ້າ-ອອກ, ສະແກນໜ້າ, ລາພັກ, ເງິນເດືອນ', path: 'hr/',        color: '#2563eb' },
+  { id: 'warehouse', name: 'ລະບົບສາງ',          short: 'ສາງ',      desc: 'ຮັບ-ຈ່າຍສິນຄ້າ, ໂອນສາງ, ນ້ຳມັນ, ຈັດຊື້',     path: 'warehouse/', color: '#16a34a' },
+  { id: 'manager',   name: 'ລະບົບບໍລິຫານໂຄງການ', short: 'ໂຄງການ',  desc: 'ລາຍງານໜ້າວຽກ, ກົນຈັກ, ແຮງງານ, ຕົ້ນທຶນໂຄງການ', path: 'manager/',   color: '#0d9488' },
+  { id: 'documents', name: 'ລະບົບເອກະສານ',      short: 'ເອກະສານ', desc: 'ຈັດເກັບ ແລະ ຕິດຕາມເອກະສານບໍລິສັດ',           path: 'documents/', color: '#7c3aed' }
+];
+var byId = {}; APPS.forEach(function (a) { byId[a.id] = a; });
+var frames = {}, cur = '', main = document.getElementById('main');
+
+/* ---------- ສ້າງໜ້າຫຼັກ ແລະ ແຖບນຳທາງ ---------- */
+var grid = document.getElementById('grid'), chips = document.getElementById('chips');
+APPS.forEach(function (a) {
+  var c = document.createElement('div');
+  c.className = 'card'; c.id = 'card-' + a.id; c.style.setProperty('--c', a.color);
+  c.innerHTML = '<span class="live">● ເປີດຢູ່</span><div class="top"><img src="' + a.path + 'icon-192.png" alt=""><div><h3>' + a.name + '</h3></div></div>' +
+    '<small>' + a.desc + '</small><div class="acts"><button class="go">ເປີດລະບົບ</button>' +
+    '<a class="nw" href="' + a.path + '" target="_blank" rel="noopener" title="ເປີດໃນແຖບໃໝ່">↗</a></div>';
+  c.addEventListener('click', function (e) { if (e.target.closest('.nw')) return; go(a.id); });
+  grid.appendChild(c);
+  var b = document.createElement('button');
+  b.className = 'nb'; b.id = 'nb-' + a.id; b.title = a.name;
+  b.innerHTML = '<img src="' + a.path + 'icon-192.png" alt=""><span class="lb">' + a.short + '</span><span class="dot"></span>';
+  b.onclick = function () { go(a.id, true); };
+  chips.appendChild(b);
+});
+
+/* ---------- ເປີດ / ສະຫຼັບລະບົບ (ເປີດແລ້ວຄ້າງໄວ້ ບໍ່ໂຫຼດໃໝ່) ---------- */
+function frameOf(id) {
+  if (frames[id]) return frames[id];
+  var f = document.createElement('iframe');
+  f.className = 'appf'; f.title = byId[id].name; f.src = byId[id].path;
+  f.setAttribute('allow', 'camera *; microphone *; geolocation *; clipboard-read *; clipboard-write *; fullscreen *');
+  f.setAttribute('allowfullscreen', '');
+  main.appendChild(f);
+  frames[id] = f;
+  document.getElementById('nb-' + id).classList.add('live');
+  document.getElementById('card-' + id).classList.add('isLive');
+  return f;
+}
+function show(id) {
+  if (id && !byId[id]) id = '';
+  cur = id;
+  for (var k in frames) frames[k].classList.toggle('on', k === id);
+  if (id) frameOf(id).classList.add('on');
+  document.body.classList.toggle('home', !id);
+  document.body.classList.toggle('inapp', !!id);
+  document.querySelectorAll('.nb').forEach(function (b) { b.classList.toggle('on', b.id === 'nb-' + (id || 'home')); });
+  document.title = id ? byId[id].name + ' · BTS GROUP' : 'BTS GROUP';
+  var chip = document.getElementById('nb-' + id);
+  if (chip && chip.scrollIntoView) try { chip.scrollIntoView({ inline: 'nearest', block: 'nearest' }); } catch (e) {}
+  try { localStorage.setItem('bts_portal_last', id); } catch (e) {}
+}
+/* ຈາກໜ້າຫຼັກເຂົ້າລະບົບ = ເພີ່ມປະຫວັດ (ກົດກັບຄືນ → ໜ້າຫຼັກ); ສະຫຼັບລະບົບກັນ = ແທນທີ່ */
+function go(id, swap) {
+  if (id === cur) return;
+  var url = location.pathname + location.search + (id ? '#' + id : '');
+  if (id && !cur && !swap) history.pushState({ p: id }, '', url);
+  else history.replaceState({ p: id }, '', url);
+  show(id);
+}
+window.addEventListener('popstate', function () { show(location.hash.slice(1)); });
+function reloadCur() {
+  if (!cur || !frames[cur]) return;
+  frames[cur].src = byId[cur].path + '?t=' + Date.now();
+  toast('ກຳລັງໂຫຼດ ' + byId[cur].name + ' ໃໝ່...');
+}
+function openNew() { if (cur) window.open(byId[cur].path, '_blank', 'noopener'); }
+var tt; function toast(t) { var e = document.getElementById('toast'); e.textContent = t; e.classList.add('on'); clearTimeout(tt); tt = setTimeout(function () { e.classList.remove('on'); }, 2200); }
+
+/* ເລີ່ມຕົ້ນ: ລິ້ງ ...#finance ເປີດລະບົບນັ້ນເລີຍ (ໃຊ້ກັບທາງລັດໄອຄອນ) */
+(function () {
+  var h = location.hash.slice(1);
+  if (h && byId[h]) { history.replaceState({ p: '' }, '', location.pathname + location.search); history.pushState({ p: h }, '', '#' + h); show(h); }
+  else show('');
+})();
+
+/* ---------- ໂມງ + ຄຳທັກທາຍ ---------- */
+function tick() {
+  var d = new Date(), h = d.getHours();
+  document.getElementById('clk').textContent = ('0' + h).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2);
+  var days = ['ອາທິດ', 'ຈັນ', 'ອັງຄານ', 'ພຸດ', 'ພະຫັດ', 'ສຸກ', 'ເສົາ'];
+  document.getElementById('dt').textContent = 'ວັນ' + days[d.getDay()] + ' ' + ('0' + d.getDate()).slice(-2) + '/' + ('0' + (d.getMonth() + 1)).slice(-2) + '/' + d.getFullYear();
+  document.getElementById('greet').textContent = h < 11 ? 'ສະບາຍດີຕອນເຊົ້າ' : h < 13 ? 'ສະບາຍດີຕອນທ່ຽງ' : h < 18 ? 'ສະບາຍດີຕອນບ່າຍ' : 'ສະບາຍດີຕອນແລງ';
+  document.getElementById('yr').textContent = d.getFullYear();
+}
+tick(); setInterval(tick, 20000);
+
+/* ---------- ສົ່ງຕໍ່ຂໍ້ຄວາມຈາກລະບົບ Google (ສະແກນ barcode, ໂຫຼດລຸ້ນໃໝ່) ໄປຫາແອັບທີ່ຖືກຕ້ອງ ----------
+   ລະບົບບາງອັນສົ່ງຂໍ້ຄວາມຫາໜ້າເທິງສຸດ (window.top) — ຕອນຢູ່ໃນໜ້າລວມ ໜ້າເທິງສຸດແມ່ນໜ້ານີ້
+   ຈຶ່ງຫາວ່າມາຈາກແອັບໃດ ແລ້ວສົ່ງຕໍ່ໃຫ້ແອັບນັ້ນ ເພື່ອໃຫ້ເຮັດວຽກຄືເປີດແອັບດ່ຽວ */
+function okOrigin(o) { return /^https:\/\/([\w-]+\.)*googleusercontent\.com$/.test(o) || o === 'https://script.google.com'; }
+window.addEventListener('message', function (e) {
+  if (!okOrigin(e.origin) || !e.data || typeof e.data !== 'object') return;
+  for (var k in frames) {
+    var win = frames[k].contentWindow, w = e.source, n = 0;
+    try { while (w && n++ < 6) { if (w === win) break; if (w === w.parent) { w = null; break; } w = w.parent; } } catch (x) { w = null; }
+    if (w !== win || !win) continue;
+    try { win.dispatchEvent(new win.MessageEvent('message', { data: e.data, origin: e.origin, source: e.source })); } catch (x) {}
+    return;
+  }
+});
+
+/* ---------- service worker + ຕິດຕັ້ງເປັນແອັບ ---------- */
+if ('serviceWorker' in navigator) window.addEventListener('load', function () { navigator.serviceWorker.register('sw.js').catch(function () {}); });
+var inst = document.getElementById('inst'), deferred = null;
+var standalone = window.matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+var ios = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+var android = /android/i.test(navigator.userAgent);
+function hideInst() { inst.style.display = 'none'; try { localStorage.setItem('bts_portal_inst_hide', Date.now()); } catch (e) {} }
+function hiddenRecently() { try { return Date.now() - Number(localStorage.getItem('bts_portal_inst_hide') || 0) < 7 * 864e5; } catch (e) { return false; } }
+window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); deferred = e; if (!standalone && !hiddenRecently()) inst.style.display = 'flex'; });
+if (!standalone && !hiddenRecently()) setTimeout(function () { if (inst.style.display !== 'flex' && (ios || android)) inst.style.display = 'flex'; }, 2500);
+inst.addEventListener('click', function (e) {
+  if (e.target.closest('.x')) return;
+  if (deferred) { deferred.prompt(); deferred.userChoice.then(function () { deferred = null; inst.style.display = 'none'; }); return; }
+  var c = document.getElementById('gcard');
+  c.innerHTML = ios
+    ? '<h3>📲 ຕິດຕັ້ງ BTS GROUP (iPhone / iPad)</h3><ol><li>ກົດປຸ່ມ <b>ແບ່ງປັນ ⬆️</b></li><li>ກົດ <b>ເພີ່ມໃສ່ໜ້າຈໍຫຼັກ</b> (Add to Home Screen)</li><li>ກົດ <b>ເພີ່ມ</b> (Add)</li></ol><button class="ok">ເຂົ້າໃຈແລ້ວ</button>'
+    : android
+    ? '<h3>📲 ຕິດຕັ້ງ BTS GROUP (Android)</h3><ol><li>ກົດເມນູ <b>⋮</b> ເທິງຂວາຂອງ Chrome</li><li>ກົດ <b>ຕິດຕັ້ງແອັບ</b> (Install app)</li><li>ກົດ <b>ຕິດຕັ້ງ</b></li></ol><button class="ok">ເຂົ້າໃຈແລ້ວ</button>'
+    : '<h3>💻 ຕິດຕັ້ງ BTS GROUP (ຄອມ)</h3><ol><li>ກົດໄອຄອນ <b>ຕິດຕັ້ງ ⊕</b> ທ້າຍແຖບທີ່ຢູ່ຂອງ Chrome / Edge</li><li>ກົດ <b>ຕິດຕັ້ງ</b></li></ol><button class="ok">ເຂົ້າໃຈແລ້ວ</button>';
+  document.getElementById('guide').classList.add('on');
+});
+window.addEventListener('appinstalled', function () { inst.style.display = 'none'; });
+</script>
+</body>
 </html>
