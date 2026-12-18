@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <title>BTS GROUP</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#065f46">
+<meta name="theme-color" content="#0a3a2b">
 <meta name="description" content="ລວມທຸກລະບົບຂອງບໍລິສັດ BTS ໄວ້ບ່ອນດຽວ: ບັນຊີ, ລົງເວລາ, ສາງ, ໂຄງການ, ເອກະສານ">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
@@ -14,95 +14,136 @@
 <meta name="apple-mobile-web-app-title" content="BTS GROUP">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Lao:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Noto+Sans+Lao:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-  :root{--g1:#10a36f;--g2:#065f46;--g3:#053d2e;--gold:#f6d77a;--bg:#f1f5f4;--ink:#13221c;--mut:#5e6f68;--rail:76px;--top:48px}
+  :root{--g0:#0a3a2b;--g1:#0f5a42;--g2:#127a56;--gold:#d4af5a;--gold2:#f3dc9a;--bg:#f3f5f4;--card:#fff;--ink:#0f1f19;--mut:#64748b;--line:#e3e9e6;--rail:78px;--top:50px}
   *{box-sizing:border-box}
-  html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font-family:'Noto Sans Lao',system-ui,sans-serif;overflow:hidden;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font-family:'Noto Sans Lao','Inter',system-ui,sans-serif;overflow:hidden;-webkit-tap-highlight-color:transparent;-webkit-font-smoothing:antialiased}
   button{font:inherit;cursor:pointer}
+  svg{display:block}
 
   /* ---------- ແຖບນຳທາງ ---------- */
-  #nav{position:fixed;z-index:20;background:linear-gradient(180deg,var(--g2),var(--g3));color:#fff;display:flex}
-  .nb{position:relative;border:0;background:none;color:rgba(255,255,255,.78);display:flex;align-items:center;justify-content:center;border-radius:12px;transition:background .15s,color .15s}
-  .nb img{width:30px;height:30px;border-radius:8px;display:block}
-  .nb .ic{width:30px;height:30px;display:flex;align-items:center;justify-content:center;font-size:20px}
-  .nb:hover{background:rgba(255,255,255,.1);color:#fff}
-  .nb.on{background:rgba(255,255,255,.18);color:#fff}
-  .nb.on::before{content:'';position:absolute;background:var(--gold);border-radius:3px}
-  .nb .dot{position:absolute;width:8px;height:8px;border-radius:50%;background:#4ade80;border:2px solid var(--g2);display:none}
+  #nav{position:fixed;z-index:20;background:linear-gradient(180deg,#0c4433,#072a1f);color:#fff;display:flex;box-shadow:0 0 0 1px rgba(255,255,255,.04)}
+  .nb{position:relative;border:0;background:none;color:rgba(255,255,255,.7);display:flex;align-items:center;justify-content:center;border-radius:14px;transition:background .18s,color .18s}
+  .nb img{width:32px;height:32px;border-radius:9px;display:block;box-shadow:0 2px 6px rgba(0,0,0,.25)}
+  .nb .ic{width:32px;height:32px;display:flex;align-items:center;justify-content:center}
+  .nb:hover{background:rgba(255,255,255,.08);color:#fff}
+  .nb.on{background:rgba(212,175,90,.16);color:var(--gold2)}
+  .nb.on::before{content:'';position:absolute;background:linear-gradient(180deg,var(--gold2),var(--gold));border-radius:3px}
+  .nb .dot{position:absolute;width:9px;height:9px;border-radius:50%;background:#34d399;border:2px solid #0b3a2c;display:none}
   .nb.live .dot{display:block}
   .nb .lb{font-size:11px;line-height:1.2;white-space:nowrap}
-  .tools{display:flex;gap:4px}
-  .tb{border:0;background:rgba(255,255,255,.1);color:#fff;border-radius:10px;width:36px;height:36px;font-size:17px;display:none;align-items:center;justify-content:center}
+  .tools{display:flex;gap:6px}
+  .tb{border:0;background:rgba(255,255,255,.08);color:#fff;border-radius:11px;width:38px;height:38px;display:none;align-items:center;justify-content:center;transition:background .15s}
   body.inapp .tb{display:flex}
-  .tb:hover{background:rgba(255,255,255,.22)}
-
-  /* ຄອມ: ແຖບຊ້າຍ */
+  .tb:hover{background:rgba(255,255,255,.18)}
   @media (min-width:900px){
-    #nav{left:0;top:0;bottom:0;width:var(--rail);flex-direction:column;align-items:center;padding:12px 0 10px;gap:6px}
-    #nav .logo{width:44px;height:44px;border-radius:12px;margin-bottom:8px;cursor:pointer}
-    .nb{flex-direction:column;gap:4px;width:64px;padding:8px 0}
-    .nb.on::before{left:-6px;top:12px;bottom:12px;width:4px}
+    #nav{left:0;top:0;bottom:0;width:var(--rail);flex-direction:column;align-items:center;padding:14px 0 12px;gap:4px}
+    #nav .logo{width:46px;height:46px;border-radius:13px;margin-bottom:12px;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.3)}
+    #chips{display:flex;flex-direction:column;gap:4px}
+    .nb{flex-direction:column;gap:5px;width:64px;padding:9px 0}
+    .nb.on::before{left:-7px;top:14px;bottom:14px;width:4px}
     .nb .dot{top:6px;right:12px}
     .tools{margin-top:auto;flex-direction:column}
     #main{position:fixed;left:var(--rail);top:0;right:0;bottom:0}
   }
-  /* ມືຖື: ແຖບເທິງບາງໆ */
   @media (max-width:899px){
     #nav{left:0;right:0;top:0;height:calc(var(--top) + env(safe-area-inset-top));padding:env(safe-area-inset-top) 6px 0;align-items:center;gap:2px}
     #nav .logo{display:none}
     #chips{display:flex;gap:2px;flex:1;overflow-x:auto;scrollbar-width:none}
     #chips::-webkit-scrollbar{display:none}
     .nb{height:40px;padding:0 9px;gap:6px;flex:0 0 auto}
-    .nb img{width:26px;height:26px;border-radius:7px}
+    .nb img{width:27px;height:27px;border-radius:8px}
     .nb .lb{font-size:12.5px;display:none}
     .nb.on .lb{display:inline}
     .nb.on::before{left:10px;right:10px;bottom:-1px;height:3px}
-    .nb .dot{top:3px;left:28px}
+    .nb .dot{top:3px;left:29px}
     .tb{width:34px;height:34px}
     #main{position:fixed;left:0;right:0;top:calc(var(--top) + env(safe-area-inset-top));bottom:0}
     body.home #nav{display:none}
     body.home #main{top:0}
   }
-  @media (min-width:900px){ #chips{display:flex;flex-direction:column;gap:6px} }
 
   /* ---------- ໜ້າຫຼັກ ---------- */
   #home{position:absolute;inset:0;overflow-y:auto;-webkit-overflow-scrolling:touch}
   body.inapp #home{display:none}
-  .hero{background:radial-gradient(120% 140% at 10% 0%,var(--g1) 0%,var(--g2) 55%,var(--g3) 100%);color:#fff;
-    padding:calc(26px + env(safe-area-inset-top)) 22px 70px;position:relative;overflow:hidden}
-  .hero::after{content:'';position:absolute;right:-80px;top:-60px;width:280px;height:280px;border-radius:50%;background:rgba(255,255,255,.06)}
-  .hero .row{display:flex;align-items:center;gap:14px;max-width:1080px;margin:0 auto;position:relative;z-index:1}
-  .hero .brand{height:96px;width:auto;max-width:62vw;object-fit:contain;filter:drop-shadow(0 3px 8px rgba(0,0,0,.25))}
-  .hero .hi{margin-top:14px}
-  .hero h1{color:var(--gold)}
-  @media (max-width:520px){.hero .brand{height:72px}.hero .clock b{font-size:20px}}
-  .hero h1{margin:0;font-size:22px;line-height:1.3}
-  .hero p{margin:2px 0 0;opacity:.85;font-size:14px}
-  .hero .clock{margin-left:auto;text-align:right;font-size:13px;opacity:.9}
-  .hero .clock b{display:block;font-size:24px;letter-spacing:.5px}
-  .wrap{max-width:1080px;margin:-48px auto 0;padding:0 16px 28px;position:relative;z-index:2}
-  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
-  .card{background:#fff;border-radius:18px;padding:16px;box-shadow:0 4px 18px rgba(6,95,70,.10);display:flex;flex-direction:column;gap:12px;
-    border:1px solid rgba(6,95,70,.06);transition:transform .15s,box-shadow .15s;cursor:pointer;position:relative}
-  .card:hover{transform:translateY(-2px);box-shadow:0 10px 26px rgba(6,95,70,.16)}
-  .card:active{transform:scale(.985)}
-  .card .top{display:flex;align-items:center;gap:12px}
-  .card img{width:54px;height:54px;border-radius:14px;flex:0 0 auto}
-  .card h3{margin:0;font-size:17px}
-  .card small{color:var(--mut);font-size:13px;line-height:1.5;display:block}
-  .card .acts{display:flex;gap:8px;margin-top:auto}
-  .card .go{flex:1;border:0;border-radius:11px;padding:9px;background:var(--c,#059669);color:#fff;font-weight:700;font-size:14px}
-  .card .nw{border:1px solid #dbe5e1;background:#fff;border-radius:11px;padding:0 12px;color:var(--mut);font-size:14px;text-decoration:none;display:flex;align-items:center}
-  .card .live{position:absolute;top:12px;right:12px;font-size:11px;color:#15803d;background:#dcfce7;border-radius:20px;padding:2px 8px;display:none}
-  .card.isLive .live{display:block}
-  .sec{margin:22px 4px 10px;font-size:14px;color:var(--mut);font-weight:700}
-  .mini{display:flex;flex-wrap:wrap;gap:10px}
-  .mini a{display:flex;align-items:center;gap:10px;background:#fff;border-radius:14px;padding:8px 14px 8px 8px;text-decoration:none;color:var(--ink);
-    box-shadow:0 2px 10px rgba(6,95,70,.08);font-size:14px}
-  .mini img{width:34px;height:34px;border-radius:9px}
-  .foot{text-align:center;color:#94a3a0;font-size:12px;margin-top:26px}
-  .note{background:#fff7e0;border:1px solid #f6d77a;color:#6b5310;border-radius:12px;padding:10px 12px;font-size:13px;line-height:1.6;margin-top:14px}
+  .hero{position:relative;overflow:hidden;color:#fff;padding:calc(34px + env(safe-area-inset-top)) 28px 104px;
+    background:radial-gradient(900px 420px at 85% -10%,rgba(212,175,90,.22),transparent 60%),radial-gradient(700px 500px at 0% 120%,rgba(18,122,86,.55),transparent 60%),linear-gradient(135deg,#0d4a37 0%,#0a3a2b 45%,#06261c 100%)}
+  .hero::before{content:'';position:absolute;inset:0;opacity:.35;background-image:radial-gradient(rgba(255,255,255,.18) 1px,transparent 1px);background-size:22px 22px;
+    -webkit-mask-image:linear-gradient(180deg,#000 0%,transparent 85%);mask-image:linear-gradient(180deg,#000 0%,transparent 85%)}
+  .hero::after{content:'';position:absolute;left:0;right:0;top:0;height:3px;background:linear-gradient(90deg,transparent,var(--gold),var(--gold2),var(--gold),transparent)}
+  .in{max-width:1240px;margin:0 auto;position:relative;z-index:1}
+  .hrow{display:flex;align-items:center;gap:24px}
+  .brand{height:112px;width:auto;object-fit:contain;filter:drop-shadow(0 6px 16px rgba(0,0,0,.35))}
+  .clock{margin-left:auto;text-align:right;padding:14px 20px;border-radius:18px;background:rgba(255,255,255,.07);border:1px solid rgba(243,220,154,.22);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+  .clock b{display:block;font-size:34px;font-weight:700;letter-spacing:1px;line-height:1.1;font-variant-numeric:tabular-nums;font-family:'Inter','Noto Sans Lao',sans-serif}
+  .clock span{font-size:13px;color:rgba(255,255,255,.75)}
+  .greet{margin-top:26px}
+  .greet h1{margin:0;font-size:30px;font-weight:700;line-height:1.35;background:linear-gradient(90deg,var(--gold2),var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .greet p{margin:4px 0 0;color:rgba(255,255,255,.78);font-size:15px}
+
+  .wrap{max-width:1240px;margin:-70px auto 0;padding:0 28px 36px;position:relative;z-index:2}
+  .sh{display:flex;align-items:baseline;justify-content:space-between;margin:0 2px 14px;color:#fff}
+  .sh h2{margin:0;font-size:16px;font-weight:700;letter-spacing:.2px}
+  .sh small{font-size:13px;color:rgba(255,255,255,.7)}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}
+  .card{--c:#059669;position:relative;overflow:hidden;background:var(--card);border-radius:20px;padding:20px 18px 16px;cursor:pointer;
+    border:1px solid var(--line);box-shadow:0 1px 2px rgba(15,31,25,.04),0 10px 30px -12px rgba(15,31,25,.18);
+    display:flex;flex-direction:column;gap:14px;transition:transform .2s cubic-bezier(.2,.8,.2,1),box-shadow .2s,border-color .2s;outline:none}
+  .card::before{content:'';position:absolute;left:0;right:0;top:0;height:3px;background:var(--c);transform:scaleX(0);transform-origin:left;transition:transform .25s}
+  .card::after{content:'';position:absolute;right:-40px;top:-40px;width:120px;height:120px;border-radius:50%;background:var(--c);opacity:.06;transition:opacity .2s,transform .3s}
+  .card:hover,.card:focus-visible{transform:translateY(-4px);border-color:color-mix(in srgb,var(--c) 35%,var(--line));box-shadow:0 1px 2px rgba(15,31,25,.04),0 22px 44px -16px color-mix(in srgb,var(--c) 45%,transparent)}
+  .card:hover::before,.card:focus-visible::before{transform:scaleX(1)}
+  .card:hover::after{opacity:.12;transform:scale(1.15)}
+  .card:active{transform:translateY(-1px) scale(.99)}
+  .card .ico{width:58px;height:58px;border-radius:16px;box-shadow:0 8px 18px -6px color-mix(in srgb,var(--c) 70%,transparent)}
+  .card h3{margin:0;font-size:17px;font-weight:700;line-height:1.35}
+  .card .d{color:var(--mut);font-size:13px;line-height:1.55;margin-top:4px;min-height:40px}
+  .card .ft{margin-top:auto;display:flex;align-items:center;justify-content:space-between;padding-top:12px;border-top:1px dashed var(--line)}
+  .card .go{display:flex;align-items:center;gap:6px;color:var(--c);font-weight:700;font-size:14px}
+  .card .go svg{transition:transform .2s}
+  .card:hover .go svg{transform:translateX(4px)}
+  .card .nw{width:32px;height:32px;border-radius:10px;display:flex;align-items:center;justify-content:center;color:var(--mut);text-decoration:none;transition:background .15s,color .15s}
+  .card .nw:hover{background:#f1f5f4;color:var(--ink)}
+  .card .live{position:absolute;top:16px;right:16px;z-index:1;font-size:11px;font-weight:600;color:#047857;background:#d1fae5;border-radius:20px;padding:3px 9px 3px 8px;display:none;align-items:center;gap:5px}
+  .card .live i{width:6px;height:6px;border-radius:50%;background:#10b981;box-shadow:0 0 0 3px rgba(16,185,129,.25)}
+  .card.isLive .live{display:flex}
+
+  .row2{display:grid;grid-template-columns:minmax(260px,1fr) 2fr;gap:16px;margin-top:22px}
+  .panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 18px}
+  .panel h4{margin:0 0 10px;font-size:13px;color:var(--mut);font-weight:600;letter-spacing:.2px}
+  .tool{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink);padding:6px;border-radius:12px;transition:background .15s}
+  .tool:hover{background:#f4f7f6}
+  .tool img{width:42px;height:42px;border-radius:11px}
+  .tool b{display:block;font-size:14.5px}
+  .tool small{color:var(--mut);font-size:12.5px}
+  .tool .ar{margin-left:auto;color:var(--mut)}
+  .tips{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+  .tip{display:flex;gap:10px;align-items:flex-start;font-size:13px;line-height:1.55;color:#334155}
+  .tip span{flex:0 0 auto;width:30px;height:30px;border-radius:9px;background:#fdf6e3;color:#a07a1c;display:flex;align-items:center;justify-content:center}
+  .foot{display:flex;align-items:center;justify-content:center;gap:10px;color:#94a3a0;font-size:12px;margin-top:30px}
+  .foot img{width:22px;height:22px;border-radius:6px;opacity:.85}
+
+  @media (max-width:640px){
+    .hero{padding:calc(20px + env(safe-area-inset-top)) 18px 86px}
+    .brand{height:70px}
+    .hrow{gap:12px}
+    .clock{padding:8px 12px;border-radius:14px}
+    .clock b{font-size:22px}
+    .clock span{font-size:11.5px}
+    .greet{margin-top:16px}
+    .greet h1{font-size:22px}
+    .greet p{font-size:13.5px}
+    .wrap{padding:0 14px 28px;margin-top:-58px}
+    .grid{grid-template-columns:1fr 1fr;gap:12px}
+    .card{padding:16px 12px 14px;align-items:center;text-align:center;gap:10px;border-radius:18px}
+    .card .ico{width:56px;height:56px}
+    .card h3{font-size:14.5px}
+    .card .d,.card .ft{display:none}
+    .card .live{top:8px;right:8px;padding:2px 6px;font-size:0;gap:0}
+    .card:last-child:nth-child(odd){grid-column:span 2;flex-direction:row;text-align:left;padding:14px 16px}
+    .row2{grid-template-columns:1fr;gap:12px;margin-top:16px}
+  }
 
   /* ---------- ກອບແອບ ---------- */
   .appf{position:absolute;inset:0;width:100%;height:100%;border:0;display:none;background:#f3f5f8}
@@ -110,18 +151,18 @@
 
   /* ---------- ແຖບຕິດຕັ້ງ ---------- */
   #inst{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:40;display:none;align-items:center;gap:10px;max-width:520px;margin:0 auto;
-    background:#fff;color:#1d2733;border-radius:14px;padding:10px 12px;box-shadow:0 8px 28px rgba(0,0,0,.25);font-size:14px;cursor:pointer}
-  #inst img{width:40px;height:40px;border-radius:10px}
-  #inst .btn{background:var(--gold);color:var(--g3);border:0;border-radius:10px;padding:8px 14px;font-weight:700;white-space:nowrap}
+    background:#fff;color:#1d2733;border-radius:16px;padding:10px 12px;box-shadow:0 12px 34px rgba(0,0,0,.25);font-size:14px;cursor:pointer;border:1px solid var(--line)}
+  #inst img{width:42px;height:42px;border-radius:11px}
+  #inst .btn{background:linear-gradient(135deg,var(--gold2),var(--gold));color:#3b2a05;border:0;border-radius:11px;padding:8px 14px;font-weight:700;white-space:nowrap}
   #inst .x{margin-left:auto;background:none;border:0;font-size:20px;color:#6b7785}
-  #guide{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.72);display:none}
+  #guide{position:fixed;inset:0;z-index:50;background:rgba(3,20,14,.72);display:none;backdrop-filter:blur(3px)}
   #guide.on{display:block}
-  #guide .gc{position:absolute;left:16px;right:16px;top:22%;max-width:480px;margin:0 auto;background:#fff;border-radius:18px;padding:18px;font-size:15px;line-height:1.6}
-  #guide h3{margin:0 0 8px;color:var(--g2)}
+  #guide .gc{position:absolute;left:16px;right:16px;top:22%;max-width:480px;margin:0 auto;background:#fff;border-radius:20px;padding:20px;font-size:15px;line-height:1.6}
+  #guide h3{margin:0 0 8px;color:var(--g1)}
   #guide ol{margin:0;padding-left:22px}
-  #guide .ok{width:100%;margin-top:12px;background:var(--gold);color:var(--g3);border:0;border-radius:12px;padding:11px;font-weight:700}
+  #guide .ok{width:100%;margin-top:14px;background:linear-gradient(135deg,var(--gold2),var(--gold));color:#3b2a05;border:0;border-radius:12px;padding:11px;font-weight:700}
   #toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(20px);opacity:0;z-index:60;
-    background:#13221c;color:#fff;padding:9px 16px;border-radius:20px;font-size:13.5px;transition:all .25s;pointer-events:none;white-space:nowrap}
+    background:#0f1f19;color:#fff;padding:9px 16px;border-radius:20px;font-size:13.5px;transition:all .25s;pointer-events:none;white-space:nowrap}
   #toast.on{opacity:1;transform:translateX(-50%)}
 </style>
 </head>
@@ -129,33 +170,43 @@
 
 <nav id="nav">
   <img class="logo" src="icon-192.png" alt="BTS GROUP" onclick="go('')" title="ໜ້າຫຼັກ">
-  <button class="nb" id="nb-home" onclick="go('')" title="ໜ້າຫຼັກ"><span class="ic">⌂</span><span class="lb">ໜ້າຫຼັກ</span></button>
+  <button class="nb" id="nb-home" onclick="go('')" title="ໜ້າຫຼັກ"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h5v-6h4v6h5V9.5"/></svg></span><span class="lb">ໜ້າຫຼັກ</span></button>
   <div id="chips"></div>
   <div class="tools">
-    <button class="tb" onclick="reloadCur()" title="ໂຫຼດລະບົບນີ້ໃໝ່">↻</button>
-    <button class="tb" onclick="openNew()" title="ເປີດໃນແຖບໃໝ່">↗</button>
+    <button class="tb" onclick="reloadCur()" title="ໂຫຼດລະບົບນີ້ໃໝ່"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg></button>
+    <button class="tb" onclick="openNew()" title="ເປີດໃນແຖບໃໝ່"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3h7v7M10 14 21 3M21 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5"/></svg></button>
   </div>
 </nav>
 
 <main id="main">
   <section id="home">
-    <div class="hero">
-      <div class="row">
-        <img class="brand" src="logo.png" alt="ບໍລິສັດ ກຸ່ມບຸນທະວີຊັບ ຈຳກັດ — BOUNTHAVYSUB GROUP CO.,LTD">
-        <div class="clock"><b id="clk">--:--</b><span id="dt"></span></div>
+    <header class="hero">
+      <div class="in">
+        <div class="hrow">
+          <img class="brand" src="logo.png" alt="ບໍລິສັດ ກຸ່ມບຸນທະວີຊັບ ຈຳກັດ — BOUNTHAVYSUB GROUP CO.,LTD">
+          <div class="clock"><b id="clk">--:--</b><span id="dt"></span></div>
+        </div>
+        <div class="greet"><h1 id="greet">ສະບາຍດີ</h1><p>ຍິນດີຕ້ອນຮັບສູ່ BTS GROUP — ທຸກລະບົບຂອງບໍລິສັດຢູ່ບ່ອນດຽວ</p></div>
       </div>
-      <div class="row hi">
-        <div><h1 id="greet">ສະບາຍດີ</h1><p>BTS GROUP — ທຸກລະບົບຂອງບໍລິສັດຢູ່ບ່ອນດຽວ</p></div>
-      </div>
-    </div>
+    </header>
     <div class="wrap">
+      <div class="sh"><h2>ລະບົບຂອງບໍລິສັດ</h2><small id="cnt"></small></div>
       <div class="grid" id="grid"></div>
-      <div class="sec">ເຄື່ອງມືອື່ນ</div>
-      <div class="mini">
-        <a href="gps-camera/" target="_blank" rel="noopener"><img src="gps-camera/icon-192.png" alt="">BTS Camera (ກ້ອງ GPS)</a>
+      <div class="row2">
+        <div class="panel">
+          <h4>ເຄື່ອງມືອື່ນ</h4>
+          <a class="tool" href="gps-camera/" target="_blank" rel="noopener"><img src="gps-camera/icon-192.png" alt=""><div><b>BTS Camera</b><small>ກ້ອງຖ່າຍຮູບ GPS ໜ້າວຽກ</small></div>
+            <svg class="ar" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+        </div>
+        <div class="panel">
+          <h4>ຄຳແນະນຳ</h4>
+          <div class="tips">
+            <div class="tip"><span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span><div>ແຕ່ລະລະບົບເຂົ້າສູ່ລະບົບດ້ວຍລະຫັດຂອງລະບົບນັ້ນ ຄືເກົ່າ</div></div>
+            <div class="tip"><span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 1l4 4-4 4"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><path d="M7 23l-4-4 4-4"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg></span><div>ລະບົບທີ່ເປີດແລ້ວຈະຄ້າງໄວ້ ສະຫຼັບໄປມາໄດ້ທັນທີ (ຈຸດສີຂຽວ = ເປີດຢູ່)</div></div>
+          </div>
+        </div>
       </div>
-      <div class="note">💡 ແຕ່ລະລະບົບຍັງເຂົ້າສູ່ລະບົບແຍກກັນຄືເກົ່າ. ເປີດແລ້ວລະບົບຈະຄ້າງໄວ້ ສະຫຼັບໄປມາໄດ້ໂດຍບໍ່ຕ້ອງໂຫຼດໃໝ່ (ຈຸດສີຂຽວ = ເປີດຢູ່).</div>
-      <div class="foot">BOUNTHAVYSUB GROUP CO.,LTD © <span id="yr"></span></div>
+      <div class="foot"><img src="favicon-32.png" alt="">BOUNTHAVYSUB GROUP CO.,LTD © <span id="yr"></span></div>
     </div>
   </section>
 </main>
@@ -179,12 +230,16 @@ var frames = {}, cur = '', main = document.getElementById('main');
 
 /* ---------- ສ້າງໜ້າຫຼັກ ແລະ ແຖບນຳທາງ ---------- */
 var grid = document.getElementById('grid'), chips = document.getElementById('chips');
+document.getElementById('cnt').textContent = APPS.length + ' ລະບົບ';
 APPS.forEach(function (a) {
   var c = document.createElement('div');
   c.className = 'card'; c.id = 'card-' + a.id; c.style.setProperty('--c', a.color);
-  c.innerHTML = '<span class="live">● ເປີດຢູ່</span><div class="top"><img src="' + a.path + 'icon-192.png" alt=""><div><h3>' + a.name + '</h3></div></div>' +
-    '<small>' + a.desc + '</small><div class="acts"><button class="go">ເປີດລະບົບ</button>' +
-    '<a class="nw" href="' + a.path + '" target="_blank" rel="noopener" title="ເປີດໃນແຖບໃໝ່">↗</a></div>';
+  c.innerHTML = '<span class="live"><i></i>ເປີດຢູ່</span><img class="ico" src="' + a.path + 'icon-192.png" alt="">' +
+    '<div><h3>' + a.name + '</h3><div class="d">' + a.desc + '</div></div>' +
+    '<div class="ft"><span class="go">ເປີດລະບົບ <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>' +
+    '<a class="nw" href="' + a.path + '" target="_blank" rel="noopener" title="ເປີດໃນແຖບໃໝ່"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3h7v7M10 14 21 3M21 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5"/></svg></a></div>';
+  c.tabIndex = 0; c.setAttribute('role', 'button');
+  c.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(a.id); } });
   c.addEventListener('click', function (e) { if (e.target.closest('.nw')) return; go(a.id); });
   grid.appendChild(c);
   var b = document.createElement('button');
