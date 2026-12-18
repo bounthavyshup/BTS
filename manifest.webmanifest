@@ -19,7 +19,7 @@
   ],
   "shortcuts": [
     { "name": "ລະບົບບັນຊີ", "url": "./#finance", "icons": [{ "src": "finance/icon-192.png", "sizes": "192x192" }] },
-    { "name": "ລະບົບລົງເວລາ", "url": "./#hr", "icons": [{ "src": "hr/icon-192.png", "sizes": "192x192" }] },
+    { "name": "ລະບົບລົງເວລາ", "url": "./#hr", "icons": [{ "src": "../bts-hr/icon-192.png", "sizes": "192x192" }] },
     { "name": "ລະບົບສາງ", "url": "./#warehouse", "icons": [{ "src": "warehouse/icon-192.png", "sizes": "192x192" }] },
     { "name": "ລະບົບບໍລິຫານໂຄງການ", "url": "./#manager", "icons": [{ "src": "manager/icon-192.png", "sizes": "192x192" }] }
   ]
