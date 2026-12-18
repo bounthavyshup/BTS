@@ -1,0 +1,20 @@
+{
+  "id": "./",
+  "name": "BTS HR ລະບົບລົງເວລາ",
+  "short_name": "BTS HR",
+  "description": "ລະບົບລົງເວລາ ແລະ ບໍລິຫານບຸກຄະລາກອນ ບໍລິສັດ BTS",
+  "lang": "lo",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "fullscreen"],
+  "orientation": "any",
+  "background_color": "#1e3a8a",
+  "theme_color": "#2563eb",
+  "categories": ["business", "productivity"],
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
